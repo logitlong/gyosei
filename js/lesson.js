@@ -1,11 +1,11 @@
 // 学习页：左边小野老师的视频，右边讲义・条文判例・自问・○×・填空・記述・导图・笔记・AI
-import { $, $$, esc, D, today, addDays, yr, chip, table, quoteHtml, hear, src, srcId, citeName, srcText, needText, stopSpeak, hit } from "./ui.js?v=f967d2ef0d";
-import { S, save, lesOf, answer, grade, data } from "./store.js?v=f967d2ef0d";
-import { pointHtml, recall, judge, cloze, sort, reading, TRAP } from "./cards.js?v=f967d2ef0d";
-import { write, kijW, lesW } from "./write.js?v=f967d2ef0d";
-import { ai, askBox } from "./ai.js?v=f967d2ef0d";
-import { blk, secOf, stageOf, chNo, secNo, bookOf, states, STN, seen, whole, yearsOf, srcOf, done, go, top, mainOf, mk, ptOf } from "./model.js?v=f967d2ef0d";
-import { tree, lesNode } from "./home.js?v=f967d2ef0d";
+import { $, $$, esc, D, today, addDays, yr, chip, table, quoteHtml, hear, src, srcId, citeName, srcText, needText, stopSpeak, hit } from "./ui.js?v=89e5f0aa2e";
+import { S, save, lesOf, answer, grade, data } from "./store.js?v=89e5f0aa2e";
+import { pointHtml, recall, judge, cloze, sort, reading, TRAP } from "./cards.js?v=89e5f0aa2e";
+import { write, kijW, lesW } from "./write.js?v=89e5f0aa2e";
+import { ai, askBox } from "./ai.js?v=89e5f0aa2e";
+import { blk, secOf, stageOf, chNo, secNo, bookOf, states, STN, seen, whole, yearsOf, srcOf, done, go, top, mainOf, mk, ptOf } from "./model.js?v=89e5f0aa2e";
+import { tree, lesNode } from "./home.js?v=89e5f0aa2e";
 const app = () => $("#app"), pref = (k, v) => { try { if (v === undefined) return localStorage.getItem("gyosei." + k); localStorage.setItem("gyosei." + k, v); } catch { return null; } };
 export const itemOf = (id) => D.items.find((x) => x.id === id), readOf = (id) => D.lessons.flatMap((l) => l.read || []).find((r) => r.id === id);
 
@@ -78,7 +78,7 @@ export function vLesson(n, tab) {
   const upd = () => { const x = states()(n); $("#stseg").innerHTML = ["", "now", "ok", "top"].map((a) => `<span class="${a === x ? "on " + (a === "top" ? "ok" : a) : ""}">${STN[a]}</span>`).join(""); };
   // 讲义里的一点。主线（跟着小野老师写的）下面能直接展开拓展里对应的那几点
   const ptFoot = (k, pg, more = "") => `<div class="tl">${pg.slice(0, 3).map((x) => `<span class="tg" title="《合格革命》${esc(x.g.t)}">书 p.${x.p} <span class="ja">${esc(x.t)}</span></span>`).join("")}${more}<button class="act" data-stuck="${k}">${S.stuck?.[k]?.on ? "✓ 已记进卡点本" : "没看懂，记进卡点本"}</button></div>`;
-  const mainPt = (p, i) => `<article class="pnt" id="mt-${i}"><h3><span class="i">${i + 1}</span><span>${esc(p.t)}</span></h3>${ptBody(p)}${(p.x || []).length ? `<details class="ext"><summary>没看懂？看细一点的</summary>${p.x.map((j) => `<div class="exb">${pointHtml(L.pts[j])}</div>`).join("")}</details>` : ""}${ptFoot(`o:${n}-${i}`, bk.filter((x) => (x.pt ? x.pt.some((j) => (p.x || []).includes(j)) : !i)), p.src?.length ? `<button class="act" data-src="${p.src[0]}">看老师原文</button>` : `<span class="tg">老师没讲到，真题考过</span>`)}</article>`;
+  const mainPt = (p, i) => `<article class="pnt" id="mt-${i}"><h3><span class="i">${i + 1}</span><span>${esc(p.t)}</span></h3>${ptBody(p)}${(p.x || []).length ? `<details class="ext"><summary>没看懂？看细一点的</summary>${p.x.map((j) => `<div class="exb">${pointHtml(L.pts[j])}</div>`).join("")}</details>` : ""}${ptFoot(`o:${n}-${i}`, bk.filter((x) => (x.pt ? x.pt.some((j) => (p.x || []).includes(j)) : !i)), p.src?.length ? `<button class="act" data-src="${p.src[0]}">看老师原文</button>` : `<span class="tg">补充</span>`)}</article>`;
   const extPt = (p, i, tag) => `<article class="pnt" id="pt-${i}"><h3><span class="i">${i + 1}</span><span>${esc(p.t)}</span>${tag ? ` <span class="tg">${tag}</span>` : ""}</h3>${ptBody(p)}${ptFoot(`p:${n}-${i}`, bk.filter((x) => x.b && (!x.pt || x.pt.includes(i))))}</article>`;
   const ptBody = (p) => `<div class="zh">${esc(p.zh)}</div>${p.tbl ? table(p.tbl) : ""}<ul class="terms">${p.terms.map(([j, y, z]) => `<li><button data-say="${esc(j)}"><b lang="ja">${esc(j)}</b><br><small><span lang="ja">${esc(y)}</span>　${esc(z)}</small></button></li>`).join("")}</ul>${p.q.length ? `<h4 class="oh">日文原文</h4>${p.q.map((q, j) => quoteHtml(p.qc[j], q)).join("")}` : `<div class="row">${p.a.map((c) => chip(c)).join("")}</div>`}`;
   let atSrc = 0; const bindPts = () => {
@@ -92,8 +92,8 @@ export function vLesson(n, tab) {
     },
     e() { const on = new Set(L.main.flatMap((p) => p.x || [])); el.innerHTML = `<p class="small muted">原来那份更完整的讲义。讲义里没看懂的、想知道细节的，在这里找。</p>${L.pts.map((p, i) => extPt(p, i, on.has(i) ? "" : "讲义里没有")).join("")}<div class="next"><button class="go line" data-to="a">回到讲义</button></div>`; bindPts(); },
     o() { // 小野老师网站上的原页，直接在这里打开；不搬他的文字
-      const U = L.tx.map(([t, u]) => [t, "https://gyosyo.info/" + encodeURI(u)]), to = (i) => { $$("[data-o]", el).forEach((b) => b.classList.toggle("on", +b.dataset.o === i)); $(".ono", el).innerHTML = `<iframe src="${esc(U[i][1])}" title="${esc(U[i][0])}" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" referrerpolicy="no-referrer"></iframe>`; $("#olink").href = U[i][1]; };
-      el.innerHTML = `<p class="small muted">小野老师自己网站上的原页（日文）。 <a class="act" id="olink" target="_blank" rel="noopener">新窗口打开</a></p>${U.length > 1 ? `<div class="cuts otx">${U.map(([t], i) => `<button class="pill" data-o="${i}"><span lang="ja">${esc(t)}</span></button>`).join("")}</div>` : `<h3 lang="ja">${esc(U[0][0])}</h3>`}<div class="ono"></div>`;
+      const U = L.tx.map(([t, u]) => [t, "https://gyosyo.info/" + encodeURI(u)]), to = (i) => { $$("[data-o]", el).forEach((b) => b.classList.toggle("on", +b.dataset.o === i)); $(".ono", el).innerHTML = `<iframe src="${esc(U[i][1])}" title="${esc(U[i][0])}" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" referrerpolicy="no-referrer"></iframe>`; $("#olink").href = U[i][1]; const F = L.tx[i][2]; $(".ofix", el).innerHTML = F ? `<div class="lead"><b>和现行条文、判决对过，这篇这几处以这里为准</b><ul>${F.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""; };
+      el.innerHTML = `<p class="small muted">小野老师自己网站上的原页（日文）。 <a class="act" id="olink" target="_blank" rel="noopener">新窗口打开</a></p>${U.length > 1 ? `<div class="cuts otx">${U.map(([t], i) => `<button class="pill" data-o="${i}"><span lang="ja">${esc(t)}</span></button>`).join("")}</div>` : `<h3 lang="ja">${esc(U[0][0])}</h3>`}<div class="ofix"></div><div class="ono"></div>`;
       $$("[data-o]", el).forEach((b) => (b.onclick = () => to(+b.dataset.o))); to(atSrc); atSrc = 0;
     },
     q: () => deck("q", 4), j: () => deck("j", 1), c: () => deck("c", 2), w: () => deck("w", 3),

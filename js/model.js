@@ -1,6 +1,6 @@
 // 各页共用：课・章・科目的位置和学习状态、复习钥匙、今天该做什么
-import { D, esc, today, daysTo, addDays } from "./ui.js?v=f967d2ef0d";
-import { S, lesOf, lesMs, save, dueAll, dueToday, revDone, dayMin, CAP } from "./store.js?v=f967d2ef0d";
+import { D, esc, today, daysTo, addDays } from "./ui.js?v=89e5f0aa2e";
+import { S, lesOf, lesMs, save, dueAll, dueToday, revDone, dayMin, CAP } from "./store.js?v=89e5f0aa2e";
 export const EXAM_DAY = "2027-11-14";
 export const go = (h) => { if (location.hash === "#" + h) dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = h; };
 export const top = () => scrollTo(0, 0);

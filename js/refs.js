@@ -1,9 +1,9 @@
 // 查东西的页面：条文・判例、用语、对比表、考点、搜索；统计
-import { $, $$, esc, D, G, today, addDays, yr, openArt, src, srcId, isCase, isLec, isDoc, table, needText, nk } from "./ui.js?v=f967d2ef0d";
-import { S, dayMin } from "./store.js?v=f967d2ef0d";
-import { TRAP } from "./cards.js?v=f967d2ef0d";
-import { blk, byId, inB, inS, stageOf, chNo, here, states, tally, go, lesNo, allPts } from "./model.js?v=f967d2ef0d";
-import { books, calendar } from "./home.js?v=f967d2ef0d";
+import { $, $$, esc, D, G, today, addDays, yr, openArt, src, srcId, isCase, isLec, isDoc, table, needText, nk } from "./ui.js?v=89e5f0aa2e";
+import { S, dayMin } from "./store.js?v=89e5f0aa2e";
+import { TRAP } from "./cards.js?v=89e5f0aa2e";
+import { blk, byId, inB, inS, stageOf, chNo, here, states, tally, go, lesNo, allPts } from "./model.js?v=89e5f0aa2e";
+import { books, calendar } from "./home.js?v=89e5f0aa2e";
 const app = () => $("#app"); let _cnt; const cnt = () => (_cnt ||= D.items.reduce((c, i) => { new Set(i.cite.map(srcId)).forEach((a) => (c[a] = (c[a] || 0) + 1)); return c; }, {}));
 const artNo = (k) => k.replace("_", "条の").replace(/_/g, "の") + (k.includes("_") ? "" : "条"), liA = (cite, k, t, n) => `<li><button data-art="${esc(cite)}"><span class="k ja">${esc(k)}</span><span class="t ja">${esc(t)}</span>${n ? `<span class="tg ${n > 4 ? "hot" : n > 1 ? "mid" : ""}">${n} 肢</span>` : ""}</button></li>`;
 

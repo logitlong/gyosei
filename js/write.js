@@ -1,7 +1,7 @@
 // 記述：数要点 → 写关键词 → 写进 45 格 → 逐块对照。不打分。
-import { $, $$, esc, D, nk, yr, src, srcId, citeName, hear, chip } from "./ui.js?v=f967d2ef0d";
-import { S, draft, save, saveLocal, grade } from "./store.js?v=f967d2ef0d";
-import { ai, compare, aiErr, aiHtml, askBox } from "./ai.js?v=f967d2ef0d";
+import { $, $$, esc, D, nk, yr, src, srcId, citeName, hear, chip } from "./ui.js?v=89e5f0aa2e";
+import { S, draft, save, saveLocal, grade } from "./store.js?v=89e5f0aa2e";
+import { ai, compare, aiErr, aiHtml, askBox } from "./ai.js?v=89e5f0aa2e";
 export function kijW(id) { const k = D.kij.find((x) => x.id === id); return { ...k, official: true, key: "k:" + id, title: `${yr(k.y)}問${k.n}`, sub: k.th }; }
 export function lesW(n) { const w = D.lessons[n - 1].write; return { id: "L" + n, key: "x:" + n, official: false, title: "改写练习（不是真题）", sub: w.a.map(citeName).join("・"), q: w.ask, models: [{ s: w.model, c: w.c }], pts: w.pts, laws: w.a.filter((c, i) => w.a.findIndex((x) => srcId(x) === srcId(c)) === i).map((c) => { const s = src(c); return s.a ? { law: s.law.name, t: s.a.t, c: s.c, x: s.x } : { law: "", t: s.t, c: "　" + s.c, x: s.x }; }) }; }
 const len = (s) => [...s.replace(/\s/g, "")].length;

@@ -1,7 +1,7 @@
 // 学习指引（start）、每一章讲什么（ch-章）、章末收拢（sum-章）。框架卡 m:章-0（故事线）、m:章-1…（各节）进复习
-import { $, $$, esc, D, chip } from "./ui.js?v=f967d2ef0d";
-import { S, save, lesOf, grade } from "./store.js?v=f967d2ef0d";
-import { blk, inB, done, cur, go, top, stageOf, byId, seen, mark, whole, chNo, secNo, has, koHtml, bookAt, states } from "./model.js?v=f967d2ef0d";
+import { $, $$, esc, D, chip } from "./ui.js?v=89e5f0aa2e";
+import { S, save, lesOf, grade } from "./store.js?v=89e5f0aa2e";
+import { blk, inB, done, cur, go, top, stageOf, byId, seen, mark, whole, chNo, secNo, has, koHtml, bookAt, states } from "./model.js?v=89e5f0aa2e";
 const app = () => $("#app"), pos = (b) => { const s = stageOf(b); return `<div class="crumbs"><span><a href="#toc-${s.id}">${esc(s.name)}</a> › 第 ${chNo(b)} 章</span></div>`; };
 const ASK = { 憲法: "问3–7、41（多肢）", 行政法: "问8–26、42・43（多肢）、44（記述）", 民法: "问27–35、45・46（記述）", 商法: "问36–40", 基礎法学: "问1–2", 基礎知識: "问47–60。这里不到 24 分，直接不合格" };
 const YT = "https://www.youtube.com/watch?v=", ytLi = (v) => `<li><a href="${YT}${esc(v.id)}"><span class="ja" lang="ja">${esc(v.t)}</span><small>${v.m} 分钟${v.y ? `　大约 ${v.y} 年前的` : ""}</small></a></li>`;
