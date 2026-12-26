@@ -1,6 +1,6 @@
 // 一张一张的练习卡：提问、○×、填空、强度分类。课程和复习共用。每张卡做完调用 done(对不对, {guess})。
-import { $, $$, esc, D, quoteHtml, chip, hear, table, yr, srcText, citeName, isCase, isLec, isDoc } from "./ui.js?v=b862fcad48";
-import { askBox } from "./ai.js?v=b862fcad48";
+import { $, $$, esc, D, quoteHtml, chip, hear, table, yr, srcText, citeName, isCase, isLec, isDoc } from "./ui.js?v=04befd6c44";
+import { askBox } from "./ai.js?v=04befd6c44";
 export const TRAP = { "範囲": "把定义或适用范围改宽、改窄", "例外": "抹掉例外，或把例外当成原则", "混同": "把别的制度的规则搬过来", "創作": "条文、判例里根本没有的规则", "強度": "把义务、努力义务、“可以”互换", "主体": "把“谁决定、对谁”换掉", "結論": "把判决的结论反过来说" };
 export const comboText = (q, i) => q.comboT?.[i] || q.combo[i].join("・"); // 组合题选项的写法。R5-18 印的是「正しい・誤り」
 const uniq = (a) => [...new Set(a)];

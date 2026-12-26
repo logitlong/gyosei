@@ -1,7 +1,7 @@
 // 主线：先看全貌（start）→ 每一章的开场（ch-章）→ 课 → 章末收拢（sum-章）。框架卡 m:章-0（故事线）、m:章-1…（各节）进复习
-import { $, $$, esc, D, today, chip } from "./ui.js?v=b862fcad48";
-import { S, save, lesOf, grade } from "./store.js?v=b862fcad48";
-import { SUBJ, blk, inB, done, cur, go, top, row } from "./pages.js?v=b862fcad48";
+import { $, $$, esc, D, today, chip } from "./ui.js?v=04befd6c44";
+import { S, save, lesOf, grade } from "./store.js?v=04befd6c44";
+import { SUBJ, blk, inB, done, cur, go, top, row } from "./pages.js?v=04befd6c44";
 const app = () => $("#app");
 export const stageOf = (b) => D.stages.find((s) => s.ids.includes(b.id)), byId = (id) => D.blocks.find((b) => b.id === id);
 export const secOf = (n) => { const b = blk(n), i = b.path.g.findIndex((g) => n >= g.from && n <= g.to); return { b, i, g: b.path.g[i] }; };

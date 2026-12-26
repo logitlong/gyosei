@@ -1,7 +1,7 @@
 // 问 AI。默认用这台电脑登录的 Claude（要开着「启动.command」，用套餐额度）；没有电脑时，可以在设置里填某一家的密钥。
-import { esc, $, nk, needText } from "./ui.js?v=b862fcad48";
-import { pickAI, askAPI, useRelay } from "./aicore.js?v=b862fcad48";
-import { ONLINE } from "./store.js?v=b862fcad48";
+import { esc, $, nk, needText } from "./ui.js?v=04befd6c44";
+import { pickAI, askAPI, useRelay } from "./aicore.js?v=04befd6c44";
+import { ONLINE } from "./store.js?v=04befd6c44";
 const MAC = ONLINE ? "http://localhost:8775" : "", SYS = "你是行政書士考试的辅导老师，学生是中国人，日语 N2，没学过日本法。"; if (!ONLINE) useRelay("/api/ai/relay");
 // 本机的 Claude 连不连得上。线上版只在电脑上试；第一次 Chrome 会问要不要允许，所以等久一点
 export const mac = async () => { if (ONLINE && !matchMedia("(any-pointer: fine)").matches) return false; try { return (await (await fetch(`${MAC}/api/ai-status`, { cache: "no-store", signal: AbortSignal.timeout(ONLINE ? 60000 : 20000) })).json()).state === "ok"; } catch { return false; } };

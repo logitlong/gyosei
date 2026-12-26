@@ -1,9 +1,9 @@
 // 入口：读数据、按 #名字 切页面、记学习时间
-import { $, $$, esc, D, stopSpeak, needText, setText } from "./ui.js?v=b862fcad48";
-import { boot, setOnSync, tick, save, saveLocal, cloud, data as J, ONLINE } from "./store.js?v=b862fcad48";
-import { vSet, gate } from "./set.js?v=b862fcad48";
-import * as P from "./pages.js?v=b862fcad48";
-import { vStart, vCh, vSum } from "./path.js?v=b862fcad48";
+import { $, $$, esc, D, stopSpeak, needText, setText } from "./ui.js?v=04befd6c44";
+import { boot, setOnSync, tick, save, saveLocal, cloud, data as J, ONLINE } from "./store.js?v=04befd6c44";
+import { vSet, gate } from "./set.js?v=04befd6c44";
+import * as P from "./pages.js?v=04befd6c44";
+import { vStart, vCh, vSum } from "./path.js?v=04befd6c44";
 const route = () => (location.hash.slice(1) || "today").toLowerCase();
 let lesson = 0, full = false, bad = "", grant = false; // full＝全部数据到了；没到之前只有「今天」能看
 setText(() => J("text"));

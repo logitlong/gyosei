@@ -1,9 +1,9 @@
 // 今天・课・复习・真题・記述・条文・考点
-import { $, $$, esc, D, G, today, addDays, daysTo, yr, openArt, artKey, src, srcId, citeName, isCase, isLec, isDoc, stopSpeak, chip } from "./ui.js?v=b862fcad48";
-import { S, save, lesOf, lesMs, answer, grade, dueAll, dueToday, revDone, revCount, dayMin, CAP, status, cloud } from "./store.js?v=b862fcad48";
-import { recall, judge, cloze, sort, flash, reading, TRAP, comboText } from "./cards.js?v=b862fcad48";
-import { write, kijW, lesW } from "./write.js?v=b862fcad48";
-import { route, secList, secOf, seen, whole, crumb, stageOf, frame } from "./path.js?v=b862fcad48";
+import { $, $$, esc, D, G, today, addDays, daysTo, yr, openArt, artKey, src, srcId, citeName, isCase, isLec, isDoc, stopSpeak, chip } from "./ui.js?v=04befd6c44";
+import { S, save, lesOf, lesMs, answer, grade, dueAll, dueToday, revDone, revCount, dayMin, CAP, status, cloud } from "./store.js?v=04befd6c44";
+import { recall, judge, cloze, sort, flash, reading, TRAP, comboText } from "./cards.js?v=04befd6c44";
+import { write, kijW, lesW } from "./write.js?v=04befd6c44";
+import { route, secList, secOf, seen, whole, crumb, stageOf, frame } from "./path.js?v=04befd6c44";
 export const EXAM_DAY = "2027-11-14";
 const app = () => $("#app");
 export const go = (h) => { if (location.hash === "#" + h) dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = h; };

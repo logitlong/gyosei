@@ -1,4 +1,4 @@
-// 线上版共用的部分：访问令牌、从私有仓库读内容、学习进度同步。从簿記那份来，只改了内容文件夹（public/data/）和令牌说明。
+// 线上版共用的部分：访问令牌、从私有仓库读内容、学习进度同步。从簿記那份来，改了内容文件夹（public/data/），令牌单独一个。
 // 公开的网页里只有代码；讲义、题目、字幕都在私有仓库，没有令牌就读不到。
 //
 // const cloud = createCloud({ app, repo, getState, setState, valid, merge, skip });
@@ -182,11 +182,11 @@ export function createCloud({ app, repo, tokenKey = 'study.token', branch = 'mai
 
   // ---------- 设置面板。两套系统长得一样，颜色跟各自的主题 ----------
   const text = () => ({ off: '没有开启同步', busy: '正在同步……', ok: `已同步（${new Date(st.at).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}）`, error: st.error }[st.state]);
-  const newToken = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: 'study-sync', description: 'study sites', contents: 'write', expires_in: '365' });
+  const newToken = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: 'gyosei-study', description: '行政書士学习站', contents: 'write', expires_in: '365' });
   function panel(el, done = () => {}) {
     const draw = () => {
       el.innerHTML = token() ? '<div class="cloud"><p class="cl-s" role="status"></p><div class="row"><button type="button" class="pri cl-go">现在同步</button><button type="button" class="cl-out">删除这台设备上的令牌</button></div></div>'
-        : `<form class="cloud"><label>访问令牌<input type="password" class="cl-t" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label><div class="row"><button class="pri cl-ok">保存并测试</button><a href="${newToken}" target="_blank" rel="noopener">去 GitHub 生成令牌</a></div><p class="cl-s" role="status"></p><p class="cl-h">在簿記或 ITパスポート 站填过令牌的话，不用新做：到 GitHub 的令牌页面打开那个令牌，在 Repository access 里加上 ${repo}，再把同一个令牌贴到这里。新做的话，Repository access 选 Only select repositories，勾上 ${repo}；Permissions 里的 Contents 选 Read and write。令牌只存在这台设备的浏览器里，不会同步，也不在备份里。</p></form>`;
+        : `<form class="cloud"><label>访问令牌<input type="password" class="cl-t" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label><div class="row"><button class="pri cl-ok">保存并测试</button><a href="${newToken}" target="_blank" rel="noopener">去 GitHub 生成令牌</a></div><p class="cl-s" role="status"></p><p class="cl-h">行政書士单独用一个令牌，不和别的学习站共用。生成时，Repository access 选 Only select repositories，只勾 ${repo}；Permissions 里的 Contents 选 Read and write。令牌只存在这台设备的浏览器里，不会同步，也不在备份里。</p></form>`;
       const s = el.querySelector('.cl-s'), paint = () => { if (!s.isConnected) return listeners.delete(paint); s.textContent = text(); s.classList.toggle('bad', st.state === 'error'); };
       if (token()) { listeners.add(paint); paint(); el.querySelector('.cl-go').onclick = sync; const x = el.querySelector('.cl-out'); x.onclick = async () => { if (!x.dataset.sure) { x.dataset.sure = 1; x.textContent = '再点一次删除'; return; } await setToken(''); draw(); done(false); }; }
       else el.querySelector('form').onsubmit = async e => { e.preventDefault(); const b = el.querySelector('.cl-ok'), i = el.querySelector('.cl-t'); b.disabled = true; s.classList.remove('bad'); s.textContent = '正在测试……'; try { if (!i.value.trim()) throw Error('请先粘贴令牌'); await setToken(i.value); draw(); done(true); } catch (x) { s.textContent = x.message; s.classList.add('bad'); b.disabled = false; } };

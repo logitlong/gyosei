@@ -1,7 +1,7 @@
 // 学习记录：先存在这台设备的浏览器里；填了令牌，再合并到私有仓库 gyosei-study 的 progress 分支（progress.json）。学习地图也读那一份。
 // 两台设备的记录逐条合并：同一条留较新的；次数和用时按设备分开记，不会互相覆盖。
-import { today, addDays } from "./ui.js?v=b862fcad48";
-import { createCloud, LOCAL } from "./cloud.js?v=b862fcad48";
+import { today, addDays } from "./ui.js?v=04befd6c44";
+import { createCloud, LOCAL } from "./cloud.js?v=04befd6c44";
 const KEY = "gyosei-v1", GAP = [1, 3, 7, 16, 35];
 const blank = () => ({ v: 1, les: {}, ans: {}, r: {}, q: {}, w: {}, days: {}, rev: {} });
 export let S = blank(); export const draft = {};
@@ -27,7 +27,8 @@ export function boot() {
   try { S = merge(blank(), JSON.parse(ls.get(KEY) || "{}")); } catch { S = blank(); }
   try { Object.assign(draft, JSON.parse(ls.get(KEY + "-draft") || "{}")); } catch {}
 }
-export const cloud = createCloud({ app: "gyosei", repo: "logitlong/gyosei-study", getState: () => S, setState: (x) => { S = merge(S, x); local(); onSync(true); }, valid: (x) => !!x && typeof x.les === "object" && typeof x.r === "object", merge: (_, a, b) => merge(a, b), wait: 60000 });
+export const cloud = createCloud({ app: "gyosei", repo: "logitlong/gyosei-study", tokenKey: "gyosei.token", // 行政書士单独用一个令牌，不和簿記、ITパスポート 共用
+  getState: () => S, setState: (x) => { S = merge(S, x); local(); onSync(true); }, valid: (x) => !!x && typeof x.les === "object" && typeof x.r === "object", merge: (_, a, b) => merge(a, b), wait: 60000 });
 cloud.onChange(() => onSync(false));
 export const ONLINE = !LOCAL;
 export function save() { local(); cloud.touch(); }
