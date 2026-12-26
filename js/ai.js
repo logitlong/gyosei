@@ -1,7 +1,7 @@
 // 问 AI。默认用这台电脑登录的 Claude（要开着「启动.command」，用套餐额度）；没有电脑时，可以在设置里填某一家的密钥。
-import { esc, $, nk, needText } from "./ui.js?v=04befd6c44";
-import { pickAI, askAPI, useRelay } from "./aicore.js?v=04befd6c44";
-import { ONLINE } from "./store.js?v=04befd6c44";
+import { esc, $, nk, needText } from "./ui.js?v=0035a8ba30";
+import { pickAI, askAPI, useRelay } from "./aicore.js?v=0035a8ba30";
+import { ONLINE } from "./store.js?v=0035a8ba30";
 const MAC = ONLINE ? "http://localhost:8775" : "", SYS = "你是行政書士考试的辅导老师，学生是中国人，日语 N2，没学过日本法。"; if (!ONLINE) useRelay("/api/ai/relay");
 // 本机的 Claude 连不连得上。线上版只在电脑上试；第一次 Chrome 会问要不要允许，所以等久一点
 export const mac = async () => { if (ONLINE && !matchMedia("(any-pointer: fine)").matches) return false; try { return (await (await fetch(`${MAC}/api/ai-status`, { cache: "no-store", signal: AbortSignal.timeout(ONLINE ? 60000 : 20000) })).json()).state === "ok"; } catch { return false; } };
@@ -25,8 +25,8 @@ const RULE = `用简单的中文回答，日语法律术语保留日文。只根
 
 // 一段内容下面的“问一句”
 let uid = 0;
-export function askBox(host, context) {
-  const id = "ask" + ++uid, d = document.createElement("details"); d.hidden = true;
+export function askBox(host, context, open = false) {
+  const id = "ask" + ++uid, d = document.createElement("details"); d.hidden = true; d.open = open;
   d.innerHTML = `<summary>没看懂，问 AI</summary><textarea id="${id}" rows="2" aria-label="你的问题" placeholder="比如：这里的「又は」为什么重要？"></textarea><div class="row"><button class="act" data-go>问</button><button class="act" data-stop hidden>停</button></div><div class="aibox" hidden></div><p class="small muted">AI 的回答可能有错，以条文为准。</p>`;
   host.append(d); ai().then((s) => { if (s) d.hidden = false; });
   let ctl; const box = $(".aibox", d), go = $("[data-go]", d), stop = $("[data-stop]", d);

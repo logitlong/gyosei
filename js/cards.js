@@ -1,6 +1,6 @@
 // 一张一张的练习卡：提问、○×、填空、强度分类。课程和复习共用。每张卡做完调用 done(对不对, {guess})。
-import { $, $$, esc, D, quoteHtml, chip, hear, table, yr, srcText, citeName, isCase, isLec, isDoc } from "./ui.js?v=04befd6c44";
-import { askBox } from "./ai.js?v=04befd6c44";
+import { $, $$, esc, D, quoteHtml, chip, hear, table, yr, srcText, citeName, isCase, isLec, isDoc } from "./ui.js?v=0035a8ba30";
+import { askBox } from "./ai.js?v=0035a8ba30";
 export const TRAP = { "範囲": "把定义或适用范围改宽、改窄", "例外": "抹掉例外，或把例外当成原则", "混同": "把别的制度的规则搬过来", "創作": "条文、判例里根本没有的规则", "強度": "把义务、努力义务、“可以”互换", "主体": "把“谁决定、对谁”换掉", "結論": "把判决的结论反过来说" };
 export const comboText = (q, i) => q.comboT?.[i] || q.combo[i].join("・"); // 组合题选项的写法。R5-18 印的是「正しい・誤り」
 const uniq = (a) => [...new Set(a)];
@@ -15,7 +15,7 @@ export function pointHtml(p) {
 
 export function recall(el, p, { full = true, label = "下一个" } = {}, done) {
   el.innerHTML = `<div class="fade">${full ? pointHtml(p) : `<p class="muted small">${esc(p.t)}</p>`}<div class="ai-host"></div>
-    <div class="ask"><p class="muted small">先不看上面，用自己的话说出来</p><p class="q">${esc(p.ask)}</p><button class="go line" data-show>想好了，看答案</button></div></div>`;
+    <div class="ask"><p class="muted small">先不看讲义，用自己的话说出来</p><p class="q">${esc(p.ask)}</p><button class="go line" data-show>想好了，看答案</button></div></div>`;
   if (full) askBox($(".ai-host", el), () => `【讲解】${p.t}\n${p.zh}\n\n${uniq(p.a.map(srcText)).join("\n\n")}`);
   $("[data-show]", el).onclick = (e) => {
     e.currentTarget.outerHTML = `<div class="ans fade">${esc(p.ans)}</div>${full ? "" : `<div class="row">${p.a.map((c) => chip(c, p.q)).join("")}</div>`}<div class="two"><button class="go line" data-r="0">没说出来</button><button class="go" data-r="1">说出来了</button></div>`;
@@ -50,7 +50,7 @@ export function clozeOf(key) {
   if (key.startsWith("t:")) { const t = D.tashi.find((x) => x.id === key.slice(2)); return { head: `${yr(t.y)}問${t.n}　${t.n > 40 && t.n < 44 ? "多肢選択式" : "空欄の組合せ"}（真题）`, parts: t.body.split(/(⟦[アイウエオカⅠ-Ⅴ]⟧)/).filter(Boolean).map((x) => (x[0] === "⟦" ? { l: x[1], a: t.opts[t.ans[x[1]] - 1] } : x)), opts: t.opts, note: t.official ? (t.n > 40 && t.n < 44 ? "官方正解。每空 2 分，一题 8 分。" : "官方正解。考场上是从 5 组里选一组，这里拆开练。") : "官方正解还没公布，这里按条文和判决原文判断。" }; }
   const [n, i] = key.slice(2).split("-").map(Number), c = D.lessons[n - 1].cloze[i], ca = isCase(c.a); let k = 0;
   const parts = c.s.split(/(\[\[.+?\]\])/).filter(Boolean).map((x) => (x.startsWith("[[") ? { l: "アイウエ"[k++], a: x.slice(2, -2) } : x));
-  return { head: `${isDoc(c.a) ? "原句填空" : ca ? "判决原句填空" : isLec(c.a) ? "讲义原句填空" : "条文填空"}　${citeName(c.a)}`, cite: c.a, parts, opts: shuffle([...parts.filter((x) => x.a).map((x) => x.a), ...c.d], c.s), note: `${isDoc(c.a) ? "资料" : ca ? "判决" : isLec(c.a) ? "讲义" : "条文"}原句挖空，不是真题。` };
+  return { head: `${isDoc(c.a) ? "原句填空" : ca ? "判决原句填空" : isLec(c.a) ? "讲义原句填空" : "条文填空"}　${citeName(c.a)}`, cite: c.a, parts, opts: shuffle(uniq([...parts.filter((x) => x.a).map((x) => x.a), ...c.d]), c.s), note: `${isDoc(c.a) ? "资料" : ca ? "判决" : isLec(c.a) ? "讲义" : "条文"}原句挖空，不是真题。` };
 }
 export function cloze(el, key, { label = "下一个" } = {}, done) {
   const C = clozeOf(key), ls = uniq(C.parts.filter((x) => x.a).map((x) => x.l)), ans = Object.fromEntries(C.parts.filter((x) => x.a).map((x) => [x.l, x.a])), val = {}; let cur = ls[0], shown = false;

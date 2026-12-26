@@ -1,9 +1,9 @@
 // 学习记录：先存在这台设备的浏览器里；填了令牌，再合并到私有仓库 gyosei-study 的 progress 分支（progress.json）。学习地图也读那一份。
 // 两台设备的记录逐条合并：同一条留较新的；次数和用时按设备分开记，不会互相覆盖。
-import { today, addDays } from "./ui.js?v=04befd6c44";
-import { createCloud, LOCAL } from "./cloud.js?v=04befd6c44";
+import { today, addDays } from "./ui.js?v=0035a8ba30";
+import { createCloud, LOCAL } from "./cloud.js?v=0035a8ba30";
 const KEY = "gyosei-v1", GAP = [1, 3, 7, 16, 35];
-const blank = () => ({ v: 1, les: {}, ans: {}, r: {}, q: {}, w: {}, days: {}, rev: {} });
+const blank = () => ({ v: 1, les: {}, ans: {}, r: {}, q: {}, w: {}, days: {}, rev: {}, notes: {}, stuck: {}, mock: {} });
 export let S = blank(); export const draft = {};
 const ls = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } } };
 const dev = ls.get("gyosei-dev") || Math.random().toString(36).slice(2, 8); ls.set("gyosei-dev", dev);
@@ -20,7 +20,7 @@ export function merge(a, b) {
     for (const s of [x?.ms, y?.ms]) for (const d in s || {}) ms[d] = Math.max(ms[d] || 0, s[d]);
     les[n] = { ...w, ms, done: [x?.done, y?.done].filter(Boolean).sort()[0] || null, seen: [...new Set([...(x?.seen || []), ...(y?.seen || [])])].sort() };
   }
-  return { v: 1, les, ans: newer(a.ans, b.ans), r: newer(a.r, b.r), q: union(a.q, b.q), w: union(a.w, b.w), days: maxDev(a.days, b.days), rev: maxDev(a.rev, b.rev) };
+  return { v: 1, les, ans: newer(a.ans, b.ans), r: newer(a.r, b.r), q: union(a.q, b.q), w: union(a.w, b.w), days: maxDev(a.days, b.days), rev: maxDev(a.rev, b.rev), notes: newer(a.notes, b.notes), stuck: newer(a.stuck, b.stuck), mock: newer(a.mock, b.mock) };
 }
 const local = () => { status.local = ls.set(KEY, JSON.stringify(S)) && ls.set(KEY + "-draft", JSON.stringify(draft)); };
 export function boot() {
@@ -37,7 +37,7 @@ export const saveLocal = () => local();
 export const data = async (f) => { if (LOCAL) { const r = await fetch(`data/${f}.json`); if (!r.ok) throw Error(f); return r.json(); } const x = await cloud.get(`public/data/${f}.json`); if (!x) throw Error(`没有 ${f}`); return x; };
 
 // ---- 记录 ----
-export const lesOf = (n) => (S.les[n] ||= { t: 0, step: 0, i: 0, done: null, ms: {}, seen: [] });
+export const lesOf = (n) => (S.les[n] ||= { t: 0, done: null, ms: {}, seen: [] });
 export const lesMs = (n) => Object.values(S.les[n]?.ms || {}).reduce((a, b) => a + b, 0);
 export function answer(id, ok) { const a = S.ans[id], t = Date.now(); S.ans[id] = { t, f: a ? a.f : ok ? 1 : 0, n: (a?.n || 0) + 1, k: (a?.k || 0) + (ok ? 1 : 0), last: ok ? 1 : 0 }; }
 // 复习：答错或猜的明天再来；之后按 1・3・7・16・35 天拉开。start = 第一次就会时从第几格开始（不给 = 不排）

@@ -7,18 +7,26 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23b0392b'/><text x='16' y='23' font-size='19' font-weight='700' text-anchor='middle' fill='white' font-family='serif'>行</text></svg>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="style.css?v=04befd6c44">
+<script>try{var t=localStorage.getItem("gyosei.theme"),z=localStorage.getItem("gyosei.zoom");if(t)document.documentElement.dataset.theme=t;if(z)document.documentElement.style.setProperty("--zoom",z)}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=0035a8ba30">
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="#today">行政書士</a>
-  <nav id="nav" aria-label="页面">
-    <a href="#today">今天</a><a href="#exam">真题</a><a href="#write">記述</a><a href="#law">条文</a><a href="#map">考点</a>
-  </nav>
-</header>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#today"><span class="seal">行</span><span>行政書士学习站</span></a>
+  <nav id="nav" aria-label="页面"></nav>
+  <div class="tools">
+    <form class="find d" id="find"><input type="search" aria-label="搜索，或者查条文" placeholder="搜索・民法94条"></form>
+    <a class="aist" id="aist" href="#set">AI</a>
+    <a class="ic" id="sync" href="#set" title="同步和设置" aria-label="同步和设置"><svg viewBox="0 0 24 24"><path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 9.6 4.5 4.5 0 0 0 7 18.5z"/></svg><i class="dot"></i></a>
+    <button class="ic" id="font" title="字号" aria-label="字号">Aa</button>
+    <button class="ic" id="theme" title="浅色・深色" aria-label="浅色・深色"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+  </div>
+</div></header>
 <main id="app"><p class="muted">读取中…</p></main>
 <footer id="foot"></footer>
+<nav class="tabbar" id="tabbar" aria-label="常用页面"></nav>
+<div id="more" hidden></div>
 <dialog id="sheet" class="sheet" aria-label="条文"></dialog>
-<script type="module" src="js/app.js?v=04befd6c44"></script>
+<script type="module" src="js/app.js?v=0035a8ba30"></script>
 </body>
 </html>
