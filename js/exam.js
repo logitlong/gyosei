@@ -1,11 +1,11 @@
 // 过去问：总览、分科、随机练习、模考、错题本；复习；記述
-import { $, $$, esc, D, today, addDays, yr, chip, stopSpeak, citeName } from "./ui.js?v=791f8a7448";
-import { S, save, answer, grade, dueAll, dueToday, revDone, revCount } from "./store.js?v=791f8a7448";
-import { recall, judge, cloze, sort, flash, reading, comboText } from "./cards.js?v=791f8a7448";
-import { write, kijW } from "./write.js?v=791f8a7448";
-import { blk, byId, stageOf, chNo, has, go, top, goNext, lesNo, wrongQ, wrongI, exLeft, done, EXAM_DAY } from "./model.js?v=791f8a7448";
-import { frame } from "./path.js?v=791f8a7448";
-import { itemOf, readOf } from "./lesson.js?v=791f8a7448";
+import { $, $$, esc, D, today, addDays, yr, chip, stopSpeak, citeName } from "./ui.js?v=b2580c0070";
+import { S, save, answer, grade, dueAll, dueToday, revDone, revCount } from "./store.js?v=b2580c0070";
+import { recall, judge, cloze, sort, flash, reading, comboText } from "./cards.js?v=b2580c0070";
+import { write, kijW } from "./write.js?v=b2580c0070";
+import { blk, byId, stageOf, chNo, has, go, top, goNext, lesNo, wrongQ, wrongI, exLeft, done, EXAM_DAY } from "./model.js?v=b2580c0070";
+import { frame } from "./path.js?v=b2580c0070";
+import { itemOf, readOf } from "./lesson.js?v=b2580c0070";
 const app = () => $("#app"), hist = (q) => S.q[q.id] || [], pc = (a, b) => (b ? Math.round((a / b) * 100) + "%" : "—");
 const stQ = (s) => D.exam.filter((q) => s.ids.includes(q.b)), stI = (s) => D.items.filter((i) => s.ids.includes(blk(i.lesson).id));
 const shuffle = (a) => { const o = [...a]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };

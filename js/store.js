@@ -1,8 +1,8 @@
 // 学习记录：先存在这台设备的浏览器里；填了令牌，再合并到私有仓库 gyosei-study 的 progress 分支（progress.json）。学习地图也读那一份。
 // 两台设备的记录逐条合并：同一条留较新的；次数和用时按设备分开记，不会互相覆盖。
-import { today, addDays } from "./ui.js?v=791f8a7448";
-import { L2, P2 } from "./mig.js?v=791f8a7448";
-import { createCloud, LOCAL } from "./cloud.js?v=791f8a7448";
+import { today, addDays } from "./ui.js?v=b2580c0070";
+import { L2, P2 } from "./mig.js?v=b2580c0070";
+import { createCloud, LOCAL } from "./cloud.js?v=b2580c0070";
 const KEY = "gyosei-v1", GAP = [1, 3, 7, 16, 35];
 const blank = () => ({ v: 2, les: {}, ans: {}, r: {}, q: {}, w: {}, days: {}, rev: {}, notes: {}, stuck: {}, mock: {} });
 export let S = blank(); export const draft = {};

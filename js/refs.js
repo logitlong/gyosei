@@ -1,9 +1,9 @@
 // 查东西的页面：条文・判例、用语、对比表、考点、搜索；统计
-import { $, $$, esc, D, G, today, addDays, yr, openArt, src, srcId, isCase, isLec, isDoc, table, needText, nk } from "./ui.js?v=791f8a7448";
-import { S, dayMin } from "./store.js?v=791f8a7448";
-import { TRAP } from "./cards.js?v=791f8a7448";
-import { blk, byId, inB, inS, stageOf, chNo, here, states, tally, go, lesNo } from "./model.js?v=791f8a7448";
-import { books, calendar } from "./home.js?v=791f8a7448";
+import { $, $$, esc, D, G, today, addDays, yr, openArt, src, srcId, isCase, isLec, isDoc, table, needText, nk } from "./ui.js?v=b2580c0070";
+import { S, dayMin } from "./store.js?v=b2580c0070";
+import { TRAP } from "./cards.js?v=b2580c0070";
+import { blk, byId, inB, inS, stageOf, chNo, here, states, tally, go, lesNo } from "./model.js?v=b2580c0070";
+import { books, calendar } from "./home.js?v=b2580c0070";
 const app = () => $("#app"); let _cnt; const cnt = () => (_cnt ||= D.items.reduce((c, i) => { new Set(i.cite.map(srcId)).forEach((a) => (c[a] = (c[a] || 0) + 1)); return c; }, {}));
 const artNo = (k) => k.replace("_", "条の").replace(/_/g, "の") + (k.includes("_") ? "" : "条"), liA = (cite, k, t, n) => `<li><button data-art="${esc(cite)}"><span class="k ja">${esc(k)}</span><span class="t ja">${esc(t)}</span>${n ? `<span class="tg ${n > 4 ? "hot" : n > 1 ? "mid" : ""}">${n} 肢</span>` : ""}</button></li>`;
 
@@ -32,7 +32,7 @@ export function vCmp(sid) {
 export function vPoints(sid) {
   const s = D.stages.find((x) => x.id === sid) || stageOf(here()), Y = [2, 3, 4, 5, 6, 7, 8], of = (b) => D.items.filter((i) => i.lesson >= b.from && i.lesson <= b.to), I = s.ids.flatMap((id) => of(byId(id)));
   const rowsOf = (b) => { const c = {}; of(b).forEach((i) => new Set(i.cite.map(srcId)).forEach((a) => { (c[a] ||= { n: 0, y: {}, c: i.cite.find((x) => srcId(x) === a) }).n++; c[a].y[+i.src[1]] = (c[a].y[+i.src[1]] || 0) + 1; })); return Object.values(c).sort((a, b) => Object.keys(b.y).length - Object.keys(a.y).length || b.n - a.n); };
-  const label = (c) => { const x = src(c); return isDoc(c) ? `<b class="ja">${esc(x.c)}</b><br><span class="ja small muted">${esc(x.t)}</span>` : isLec(c) ? `<b>老师讲义</b><br><span class="ja small muted">${esc(x.c)}</span>` : isCase(c) ? `<b class="ja">${esc(x.h.name)}</b><br><span class="ja small muted">${esc(x.h.court)}</span>` : `<b class="ja">${esc(x.t)}</b><br><span class="ja small muted">${esc((x.c || "").replace(/[（）]/g, ""))}</span>`; };
+  const label = (c) => { const x = src(c); return isDoc(c) ? `<b class="ja">${esc(x.c)}</b><br><span class="ja small muted">${esc(x.t)}</span>` : isLec(c) ? `<b>讲座笔记</b><br><span class="ja small muted">${esc(x.c)}</span>` : isCase(c) ? `<b class="ja">${esc(x.h.name)}</b><br><span class="ja small muted">${esc(x.h.court)}</span>` : `<b class="ja">${esc(x.t)}</b><br><span class="ja small muted">${esc((x.c || "").replace(/[（）]/g, ""))}</span>`; };
   const mx = (R) => `<table class="mx"><thead><tr><th>条文・判例</th>${Y.map((y) => `<th>R${y}</th>`).join("")}<th>计</th></tr></thead><tbody>${R.map((v) => `<tr><td><button data-art="${esc(v.c)}">${label(v.c)}</button></td>${Y.map((y) => (v.y[y] ? `<td class="num has">${v.y[y]}</td>` : `<td class="z">·</td>`)).join("")}<td class="num"><b>${v.n}</b></td></tr>`).join("")}</tbody></table>`;
   const X = I.filter((i) => !i.ok), tr = Object.keys(TRAP).map((t) => [t, X.filter((i) => i.trap === t)]).filter((x) => x[1].length).sort((a, b) => b[1].length - a[1].length), mt = tr[0]?.[1].length;
   app().innerHTML = `<h1>考点在哪</h1><p class="small muted">把真题拆成一个个选项，数它们靠哪一条、哪个判例判断对错。出现年数多的排前面。</p>${books(s.id, "points", (x) => `约 ${x.pt} 分`)}<div class="${s.id}">

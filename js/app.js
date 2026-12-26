@@ -1,14 +1,14 @@
 // 入口：读数据、按 #名字 切页面、顶栏和底栏、记学习时间
-import { $, $$, esc, D, stopSpeak, needText, setText } from "./ui.js?v=791f8a7448";
-import { S, boot, setOnSync, tick, save, saveLocal, cloud, status, data as J, ONLINE, dueToday } from "./store.js?v=791f8a7448";
-import { vSet, gate } from "./set.js?v=791f8a7448";
-import { mac } from "./ai.js?v=791f8a7448";
-import { vToday, vToc, vMap } from "./home.js?v=791f8a7448";
-import { vLesson, closeVideo } from "./lesson.js?v=791f8a7448";
-import { vExam, vRun, vQ, vWrong, vReview, vWrite, vW, stopRun } from "./exam.js?v=791f8a7448";
-import { vLaw, vTerms, vCmp, vPoints, vFind, vStats, find } from "./refs.js?v=791f8a7448";
-import { vStart, vCh, vSum } from "./path.js?v=791f8a7448";
-import { wrongQ } from "./model.js?v=791f8a7448";
+import { $, $$, esc, D, stopSpeak, needText, setText } from "./ui.js?v=b2580c0070";
+import { S, boot, setOnSync, tick, save, saveLocal, cloud, status, data as J, ONLINE, dueToday } from "./store.js?v=b2580c0070";
+import { vSet, gate } from "./set.js?v=b2580c0070";
+import { mac } from "./ai.js?v=b2580c0070";
+import { vToday, vToc, vMap } from "./home.js?v=b2580c0070";
+import { vLesson, closeVideo, playing } from "./lesson.js?v=b2580c0070";
+import { vExam, vRun, vQ, vWrong, vReview, vWrite, vW, stopRun } from "./exam.js?v=b2580c0070";
+import { vLaw, vTerms, vCmp, vPoints, vFind, vStats, find } from "./refs.js?v=b2580c0070";
+import { vStart, vCh, vSum } from "./path.js?v=b2580c0070";
+import { wrongQ } from "./model.js?v=b2580c0070";
 const route = () => { const h = location.hash.slice(1) || "today"; return h.startsWith("find-") ? h : h.toLowerCase(); };
 let lesson = 0, full = false, bad = "", grant = false; // full＝全部数据到了
 setText(() => J("text"));
@@ -16,7 +16,7 @@ async function load() {
   bad = "";
   try {
     const [e, k, l, w, c] = await Promise.all(["exam", "kijutsu", "lessons", "law", "cases"].map(J));
-    Object.assign(D, { exam: e.exam, items: e.items, tashi: e.tashi, kij: k, blocks: l.blocks, lessons: l.lessons, lec: l.lec, vids: l.vids, ytCh: l.ytCh, texts: l.texts || [], law: w, cases: c }); full = true; needText().catch(() => {});
+    Object.assign(D, { exam: e.exam, items: e.items, tashi: e.tashi, kij: k, blocks: l.blocks, lessons: l.lessons, lec: l.lec, ytCh: l.ytCh, texts: l.texts || [], law: w, cases: c }); full = true; needText().catch(() => {});
   } catch (e) { bad = ONLINE ? e.message : "可能是网络断了一下。"; grant = !!e.grant; }
 }
 const wait = () => { $("#app").innerHTML = bad ? `<div class="card narrow"><p>内容没读出来。${esc(bad)}</p><div class="row"><button class="btn pri" data-again>再读一次</button>${grant ? `<a class="btn" href="https://github.com/settings/personal-access-tokens">打开 GitHub 的令牌页面</a>` : ""}<a class="btn" href="#set">看设置</a></div></div>` : `<p class="muted">正在读内容…第一次打开要多等几秒。</p>`; const b = $("[data-again]"); if (b) b.onclick = () => { b.disabled = true; if (!D.blocks) return location.reload(); load().then(render); }; };
@@ -52,7 +52,7 @@ async function start() {
   setOnSync((changed) => { syncDot(); if (route() !== "set") foot(); if (changed && full) { chrome(); if (/^(today|toc|stats)/.test(route())) render(); } }); cloud.sync();
   mac().then((ok) => { const a = $("#aist"); a.classList.toggle("ok", ok); a.textContent = ok ? "Claude 已连接" : "AI 没连接"; });
   let act = Date.now(), n = 0; for (const t of ["pointerdown", "keydown", "scroll", "input"]) addEventListener(t, () => { act = Date.now(); }, { passive: true, capture: true });
-  const watching = () => $(".subs .on") && $(".pl iframe"); setInterval(() => { if (document.visibilityState !== "visible" || (Date.now() - act > 120e3 && !watching()) || /^(today|set|start)$/.test(route())) return; tick(lesson); if (++n % 15 === 0) saveLocal(); if (n % 120 === 0) save(); }, 1000);
+  const watching = playing; setInterval(() => { if (document.visibilityState !== "visible" || (Date.now() - act > 120e3 && !watching()) || /^(today|set|start)$/.test(route())) return; tick(lesson); if (++n % 15 === 0) saveLocal(); if (n % 120 === 0) save(); }, 1000);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { saveLocal(); save(); } });
 }
 start();

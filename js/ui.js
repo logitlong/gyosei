@@ -26,7 +26,7 @@ export async function speak(text) {
 export function stopSpeak() { speaking = ""; try { synth?.cancel(); } catch {} }
 export const hear = (t) => `<button class="act" data-say="${esc(t)}">听日语</button>`;
 
-// ---- 出处：条文（"7条"＝行政手続法，"地方自治法234条2項"＝别的法律）和判例（"判:s56-1-27"），以及老师讲义（"講24@24:56"）----
+// ---- 出处：条文（"7条"＝行政手続法，"地方自治法234条2項"＝别的法律）和判例（"判:s56-1-27"），以及讲座笔记（"講24@24:56"）----
 export const G = "行政手続法";
 export const artKey = (c) => { const m = String(c).match(/^[^\d]*(\d+)条((?:の\d+)*)/); return m ? m[1] + m[2].replace(/の/g, "_") : ""; };
 export const lawOf = (c) => String(c).match(/^[^\d]*/)[0] || G;
@@ -39,14 +39,14 @@ export const needText = () => (TP ||= textFrom().then((t) => {
 }).catch((e) => { TP = null; throw e; }));
 export function src(c) {
   if (isDoc(c)) { const d = D.texts.find((x) => x.k === c); return d && { id: c, d, t: d.by, c: d.n, x: d.x }; }
-  if (isLec(c)) { const l = D.lec.find((x) => x.k === c); return l && { id: c, l, t: `老师讲义 ${l.s}第${l.n}讲`, c: l.c, x: l.x }; }
+  if (isLec(c)) { const l = D.lec.find((x) => x.k === c); return l && { id: c, l, t: `讲座笔记 ${l.s}第${l.n}讲`, c: l.c, x: l.x }; }
   if (isCase(c)) { const h = D.cases.find((x) => x.k === c.slice(2)); return h && { id: c, h, t: h.court, c: h.name, x: h.x }; }
   const law = D.law.find((l) => l.name === lawOf(c)), k = artKey(c), a = law?.arts.find((x) => x.k === k);
   return a && { id: `${law.name}/${k}`, law, a, t: (law.name === G ? "" : law.name) + a.t, c: a.c, x: a.x };
 }
 export const srcId = (c) => (isCase(c) || isLec(c) || isDoc(c) ? c : `${lawOf(c)}/${artKey(c)}`);
-export const citeName = (c) => (isDoc(c) ? `${src(c)?.d.by}「${src(c)?.d.n}」` : isCase(c) ? src(c)?.h.court || c : isLec(c) ? `老师讲义（${src(c)?.l.s || ""}第${c.match(/\d+/)[0]}讲）` : c);
-export const srcText = (c) => { const s = src(c); return !s ? "" : s.d ? `【资料】${s.d.by}「${s.d.n}」\n${s.x}`.slice(0, 5000) : s.l ? `【老师讲义】${s.l.s}第${s.l.n}讲 ${s.l.t}　${s.l.c}\n${s.l.x}` : s.h ? `【判例】${s.h.court}　${s.h.name}\n案情（中文概括）：${s.h.f}\n判决原文摘录：${s.h.x}`.slice(0, 5000) : `${s.law.name}${s.a.t}${s.a.c}\n${s.a.x}`.slice(0, 5000); };
+export const citeName = (c) => (isDoc(c) ? `${src(c)?.d.by}「${src(c)?.d.n}」` : isCase(c) ? src(c)?.h.court || c : isLec(c) ? `讲座笔记（${src(c)?.l.s || ""}第${c.match(/\d+/)[0]}讲）` : c);
+export const srcText = (c) => { const s = src(c); return !s ? "" : s.d ? `【资料】${s.d.by}「${s.d.n}」\n${s.x}`.slice(0, 5000) : s.l ? `【讲座笔记】${s.l.s}第${s.l.n}讲 ${s.l.t}　${s.l.c}\n${s.l.x}` : s.h ? `【判例】${s.h.court}　${s.h.name}\n案情（中文概括）：${s.h.f}\n判决原文摘录：${s.h.x}`.slice(0, 5000) : `${s.law.name}${s.a.t}${s.a.c}\n${s.a.x}`.slice(0, 5000); };
 export const hit = (text, quotes = []) => { let h = esc(text); for (const q of quotes) { const e = esc(q); if (e.length > 3) h = h.split(e).join(`<mark>${e}</mark>`); } return h; };
 function waitText(cite, quotes, s) {
   const el = $("#sheet"), me = (el.dataset.w = cite + Date.now()), head = `<div class="cl"><h3 class="ja">${esc(s.a ? s.t + s.c : s.c)}</h3><button class="act" data-close>关闭</button></div>`, mine = () => el.open && el.dataset.w === me;
@@ -64,8 +64,8 @@ export function openArt(cite, quotes = []) {
     <p class="small muted">${/aozora/.test(s.d.u) ? "著作权已过期的公版文章，取自青空文庫。" : cnt}${s.d.d ? `${esc(s.d.d)} 取得。` : ""}</p>`
   : s.l ? `<div class="cl"><h3 class="ja">${esc(s.l.c)}</h3><button class="act" data-close>关闭</button></div>
     <p class="small muted">司法試験予備試験的${esc(s.l.s)}讲座，第 ${s.l.n} 讲 ${esc(s.l.t)}</p><div class="art" lang="ja">${hit(s.x, quotes)}</div>
-    <div class="row">${hear(quotes[0] || s.x)}<a class="act" href="${esc(s.l.u)}">去视频里核对</a></div>
-    <p class="small muted">${cnt}日文是司法学习站里整理的讲义笔记，不是条文，也不是判决。</p>`
+    <div class="row">${hear(quotes[0] || s.x)}</div>
+    <p class="small muted">${cnt}日文是你司法学习站里整理的笔记，不是条文，也不是判决。</p>`
   : s.h ? `<div class="cl"><h3 class="ja">${esc(s.h.name)}</h3><button class="act" data-close>关闭</button></div>
     <p class="small muted ja" lang="ja">${esc(s.h.full)}</p><div class="zh">${esc(s.h.f)}</div>
     <div class="art" lang="ja">${hit(s.x, quotes)}</div>
