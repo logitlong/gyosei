@@ -1,11 +1,11 @@
 // 过去问：总览、分科、随机练习、模考、错题本；复习；記述
-import { $, $$, esc, D, today, addDays, yr, chip, stopSpeak, citeName } from "./ui.js?v=b2580c0070";
-import { S, save, answer, grade, dueAll, dueToday, revDone, revCount } from "./store.js?v=b2580c0070";
-import { recall, judge, cloze, sort, flash, reading, comboText } from "./cards.js?v=b2580c0070";
-import { write, kijW } from "./write.js?v=b2580c0070";
-import { blk, byId, stageOf, chNo, has, go, top, goNext, lesNo, wrongQ, wrongI, exLeft, done, EXAM_DAY } from "./model.js?v=b2580c0070";
-import { frame } from "./path.js?v=b2580c0070";
-import { itemOf, readOf } from "./lesson.js?v=b2580c0070";
+import { $, $$, esc, D, today, addDays, yr, chip, stopSpeak, citeName } from "./ui.js?v=f967d2ef0d";
+import { S, save, answer, grade, dueAll, dueToday, revDone, revCount } from "./store.js?v=f967d2ef0d";
+import { recall, judge, cloze, sort, flash, reading, comboText } from "./cards.js?v=f967d2ef0d";
+import { write, kijW } from "./write.js?v=f967d2ef0d";
+import { blk, byId, stageOf, chNo, has, go, top, goNext, lesNo, wrongQ, wrongI, exLeft, done, EXAM_DAY, ptOf } from "./model.js?v=f967d2ef0d";
+import { frame } from "./path.js?v=f967d2ef0d";
+import { itemOf, readOf } from "./lesson.js?v=f967d2ef0d";
 const app = () => $("#app"), hist = (q) => S.q[q.id] || [], pc = (a, b) => (b ? Math.round((a / b) * 100) + "%" : "—");
 const stQ = (s) => D.exam.filter((q) => s.ids.includes(q.b)), stI = (s) => D.items.filter((i) => s.ids.includes(blk(i.lesson).id));
 const shuffle = (a) => { const o = [...a]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
@@ -102,7 +102,7 @@ export function vWrong() {
   app().innerHTML = `<h1>错题本</h1><p class="small muted">最近一次答错的都在这里，再做对就移出去。</p><div class="stats" style="grid-template-columns:repeat(3,1fr)"><div><b>${Q.length}</b><span>整题</span></div><div><b>${I.length}</b><span>选项</span></div><div><b>${stk.length}</b><span>卡点（自己标的没看懂）</span></div></div>
     <section class="card"><div class="row"><button class="btn pri" data-q ${Q.length ? "" : "disabled"}>重做错的整题</button><button class="btn pri" data-i ${I.length ? "" : "disabled"}>重做错的选项</button></div>${!Q.length && !I.length ? `<p class="empty">现在没有错题。</p>` : ""}
     ${Q.length ? `<h3>整题</h3><ul class="list">${Q.map((id) => { const q = D.exam.find((x) => x.id === id); return `<li><a href="#q-${id.toLowerCase()}"><span class="k num">R${q.y} 問${q.n}</span><span class="t ja">${esc(q.topic)}</span></a></li>`; }).join("")}</ul>` : ""}${Object.entries(g).map(([b, L]) => `<h3>${esc(byId(b).zh)}　<span class="small muted">${L.length} 个选项</span></h3><ul class="list">${L.map((id) => { const i = itemOf(id); return `<li><a href="#lesson-${i.lesson}"><span class="k num">${i.src.replace("-", " 問")} ${i.lab}</span><span class="t ja">${esc(i.text.slice(0, 60))}…</span><span class="small muted">第 ${i.lesson} 课</span></a></li>`; }).join("")}</ul>`).join("")}</section>
-    <section class="card" id="stuck"><h2>卡点本</h2>${stk.length ? `<ul class="list">${stk.map((k) => { const [n, i] = k.slice(2).split("-").map(Number), p = D.lessons[n - 1]?.pts[i]; return p ? `<li><span class="row" style="padding:8px 0"><a class="t" style="flex:1" href="#lesson-${n}">第 ${n} 课　${esc(p.t)}</a><button class="btn" data-off="${k}">看懂了</button></span></li>` : ""; }).join("")}</ul>` : `<p class="empty">讲义里点「没看懂，记进卡点本」，就会收在这里。</p>`}</section>`;
+    <section class="card" id="stuck"><h2>卡点本</h2>${stk.length ? `<ul class="list">${stk.map((k) => { const [n] = k.slice(2).split("-").map(Number), p = ptOf(k); return p ? `<li><span class="row" style="padding:8px 0"><a class="t" style="flex:1" href="#lesson-${n}">第 ${n} 课　${esc(p.t)}</a><button class="btn" data-off="${k}">看懂了</button></span></li>` : ""; }).join("")}</ul>` : `<p class="empty">讲义里点「没看懂，记进卡点本」，就会收在这里。</p>`}</section>`;
   $("[data-q]").onclick = () => start(Q, "错题重做"); $("[data-i]").onclick = () => start(shuffle(I).slice(0, 30).map((x) => "j:" + x), "错的选项重做"); $$("[data-off]").forEach((b) => (b.onclick = () => { S.stuck[b.dataset.off] = { t: Date.now(), on: false }; save(); vWrong(); }));
 }
 
@@ -114,7 +114,7 @@ export function vReview() {
   app().innerHTML = `<div class="narrow ${s.id}"><div class="crumbs"><span>今日复习 › ${wh ? `<a href="#ch-${wh.id}">${esc(wh.zh)}</a>` : `<a href="#lesson-${at}">第 ${at} 课　${esc(D.lessons[at - 1].t)}</a>`}</span><span class="pg">还有 ${Q.length} 条</span></div><div class="bar"><i style="width:${(dn / (dn + Q.length)) * 100}%"></i></div><section class="card" id="card"></section></div>`; const el = $("#card");
   const f = (ok, o = {}) => { if (k !== "m") answer(k === "j" ? v : key, ok); grade(key, ok, o); revCount(); save(); stopSpeak(); vReview(); top(); }, skip = () => { delete S.r[key]; save(); vReview(); };
   if (k === "m") return (wh?.path.g[b - 1] && has(wh.path.g[b - 1])) || (wh && b === "0") ? frame(el, a, +b, "", f) : skip();
-  if (k === "p") { const p = D.lessons[a - 1]?.pts[b]; return p ? recall(el, p, { full: false }, f) : skip(); }
+  if (k === "p" || k === "o") { const p = ptOf(key); return p ? recall(el, p, { full: false }, f) : skip(); }
   if (k === "j") { const it = itemOf(v); return it ? judge(el, it, {}, f) : skip(); }
   if (k === "c" || k === "t") { try { return cloze(el, key, {}, f); } catch { return skip(); } }
   if (k === "r") { const x = readOf(v); return x ? reading(el, x, {}, f) : skip(); }

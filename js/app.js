@@ -1,14 +1,14 @@
 // 入口：读数据、按 #名字 切页面、顶栏和底栏、记学习时间
-import { $, $$, esc, D, stopSpeak, needText, setText } from "./ui.js?v=b2580c0070";
-import { S, boot, setOnSync, tick, save, saveLocal, cloud, status, data as J, ONLINE, dueToday } from "./store.js?v=b2580c0070";
-import { vSet, gate } from "./set.js?v=b2580c0070";
-import { mac } from "./ai.js?v=b2580c0070";
-import { vToday, vToc, vMap } from "./home.js?v=b2580c0070";
-import { vLesson, closeVideo, playing } from "./lesson.js?v=b2580c0070";
-import { vExam, vRun, vQ, vWrong, vReview, vWrite, vW, stopRun } from "./exam.js?v=b2580c0070";
-import { vLaw, vTerms, vCmp, vPoints, vFind, vStats, find } from "./refs.js?v=b2580c0070";
-import { vStart, vCh, vSum } from "./path.js?v=b2580c0070";
-import { wrongQ } from "./model.js?v=b2580c0070";
+import { $, $$, esc, D, stopSpeak, needText, setText } from "./ui.js?v=f967d2ef0d";
+import { S, boot, setOnSync, tick, save, saveLocal, cloud, status, data as J, ONLINE, dueToday } from "./store.js?v=f967d2ef0d";
+import { vSet, gate } from "./set.js?v=f967d2ef0d";
+import { mac } from "./ai.js?v=f967d2ef0d";
+import { vToday, vToc, vMap } from "./home.js?v=f967d2ef0d";
+import { vLesson, closeVideo, playing } from "./lesson.js?v=f967d2ef0d";
+import { vExam, vRun, vQ, vWrong, vReview, vWrite, vW, stopRun } from "./exam.js?v=f967d2ef0d";
+import { vLaw, vTerms, vCmp, vPoints, vFind, vStats, find } from "./refs.js?v=f967d2ef0d";
+import { vStart, vCh, vSum } from "./path.js?v=f967d2ef0d";
+import { wrongQ } from "./model.js?v=f967d2ef0d";
 const route = () => { const h = location.hash.slice(1) || "today"; return h.startsWith("find-") ? h : h.toLowerCase(); };
 let lesson = 0, full = false, bad = "", grant = false; // full＝全部数据到了
 setText(() => J("text"));

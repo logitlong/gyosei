@@ -1,7 +1,7 @@
 // 首页・目录・导图
-import { $, $$, esc, D, today, addDays, daysTo } from "./ui.js?v=b2580c0070";
-import { S, dayMin, dueAll, dueToday, lesMs } from "./store.js?v=b2580c0070";
-import { EXAM_DAY, blk, byId, inB, inS, stageOf, chNo, secNo, has, koHtml, bookAt, secOf, cur, here, done, seen, states, STN, tally, yearsOf, srcOf, streak, wrongQ, wrongI, plan, pace, go } from "./model.js?v=b2580c0070";
+import { $, $$, esc, D, today, addDays, daysTo } from "./ui.js?v=f967d2ef0d";
+import { S, dayMin, dueAll, dueToday, lesMs } from "./store.js?v=f967d2ef0d";
+import { EXAM_DAY, blk, byId, inB, inS, stageOf, chNo, secNo, has, koHtml, bookAt, secOf, cur, here, done, seen, states, STN, tally, yearsOf, srcOf, streak, wrongQ, wrongI, plan, pace, go } from "./model.js?v=f967d2ef0d";
 const app = () => $("#app");
 export const books = (on, h, sub) => `<nav class="bts" aria-label="科目">${D.stages.map((s) => `<a class="bt ${s.id}${s.id === on ? " on" : ""}" href="#${h}-${s.id}"><b class="ja">${esc(s.name)}</b><small>${sub(s).split("　").map((x) => `<span>${x}</span>`).join("")}</small></a>`).join("")}</nav>`;
 export const legend = `<p class="lg">${["top", "ok", "now", ""].map((x) => `<span><i class="st ${x}"></i>${STN[x]}</span>`).join("")}</p>`;
@@ -45,7 +45,7 @@ export function tree(el, root) {
   el.innerHTML = `<ul>${node(root, 0)}</ul>`;
   el.onclick = (e) => { const b = e.target.closest(".tw"); if (!b) return; const u = b.nextElementSibling; u.hidden = !u.hidden; b.textContent = u.hidden ? "＋" : "−"; b.setAttribute("aria-expanded", String(!u.hidden)); };
 }
-export const lesNode = (l, open) => ({ t: `<small>${l.n}</small> ${esc(l.t)}`, h: "lesson-" + l.n, open, kids: (l.pts || []).map((p) => ({ t: esc(p.t), kids: p.terms.map(([j, , z]) => ({ t: `<b class="ja">${esc(j)}</b> <small>${esc(z)}</small>` })) })) });
+export const lesNode = (l, open) => ({ t: `<small>${l.n}</small> ${esc(l.t)}`, h: "lesson-" + l.n, open, kids: (l.main || l.pts || []).map((p) => ({ t: esc(p.t), kids: p.terms.map(([j, , z]) => ({ t: `<b class="ja">${esc(j)}</b> <small>${esc(z)}</small>` })) })) });
 export function vMap(id) {
   const b = byId(id), s = b ? stageOf(b) : D.stages.find((x) => x.id === id) || stageOf(here());
   const ch = (x, open) => ({ t: `第 ${chNo(x)} 章 ${esc(x.zh)}`, c: "c", h: "ch-" + x.id, open, kids: x.path.g.filter(has).map((g) => ({ t: `<b>${secNo(g)}${esc(g.t)}</b>`, open, kids: D.lessons.slice(g.from - 1, g.to).map((l) => lesNode(l, false)) })) });

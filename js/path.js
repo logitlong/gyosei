@@ -1,7 +1,7 @@
 // 学习指引（start）、每一章讲什么（ch-章）、章末收拢（sum-章）。框架卡 m:章-0（故事线）、m:章-1…（各节）进复习
-import { $, $$, esc, D, chip } from "./ui.js?v=b2580c0070";
-import { S, save, lesOf, grade } from "./store.js?v=b2580c0070";
-import { blk, inB, done, cur, go, top, stageOf, byId, seen, mark, whole, chNo, secNo, has, koHtml, bookAt, states } from "./model.js?v=b2580c0070";
+import { $, $$, esc, D, chip } from "./ui.js?v=f967d2ef0d";
+import { S, save, lesOf, grade } from "./store.js?v=f967d2ef0d";
+import { blk, inB, done, cur, go, top, stageOf, byId, seen, mark, whole, chNo, secNo, has, koHtml, bookAt, states } from "./model.js?v=f967d2ef0d";
 const app = () => $("#app"), pos = (b) => { const s = stageOf(b); return `<div class="crumbs"><span><a href="#toc-${s.id}">${esc(s.name)}</a> › 第 ${chNo(b)} 章</span></div>`; };
 const ASK = { 憲法: "问3–7、41（多肢）", 行政法: "问8–26、42・43（多肢）、44（記述）", 民法: "问27–35、45・46（記述）", 商法: "问36–40", 基礎法学: "问1–2", 基礎知識: "问47–60。这里不到 24 分，直接不合格" };
 const YT = "https://www.youtube.com/watch?v=", ytLi = (v) => `<li><a href="${YT}${esc(v.id)}"><span class="ja" lang="ja">${esc(v.t)}</span><small>${v.m} 分钟${v.y ? `　大约 ${v.y} 年前的` : ""}</small></a></li>`;
@@ -13,7 +13,7 @@ const terms = (w) => `<ul class="terms">${w.map(([j, y, z]) => `<li><button data
 export function vStart() {
   const { facts, art, end, words, words0 } = D.start;
   app().innerHTML = `<div class="narrow"><h1>学习指引</h1><p>学法条之前，先弄清三件事：这个考试考什么、按什么顺序学、法条怎么读。</p>
-    <section class="card"><h2>书、老师、练习怎么配</h2><p><b>书</b>是《合格革命》。网站的章、节、课和它的目录一样，每一课上面写着第几分冊、第几页。</p><p><b>老师</b>只有一位：行書塾的小野老师，专门讲行政書士，视频免费。${D.lessons.filter((l) => l.yt).length} 课有他的视频，${D.lessons.filter((l) => l.tx).length} 课有他自己写的讲义（在课里点「小野讲义」）。两样都没有的（${esc(D.start.gap)}），看网站的讲义、做练习。</p><p><b>一课的顺序</b>：看视频 → 看讲义 → 看小野老师写的讲义 → 翻书上那几页 → 做练习。</p><details><summary>小野老师讲怎么准备考试</summary>${D.start.ono.map(([u, t, m, zh]) => `<a class="vid" href="${YT}${esc(u)}"><b lang="ja">${esc(t)}</b><span class="small muted">${m} 分钟</span></a><p class="small">${esc(zh)}</p>`).join("")}</details></section>
+    <section class="card"><h2>书、老师、练习怎么配</h2><p><b>书</b>是《合格革命》。网站的章、节、课和它的目录一样，每一课上面写着第几分冊、第几页。</p><p><b>老师</b>只有一位：行書塾的小野老师，专门讲行政書士，视频免费。${D.lessons.filter((l) => l.yt).length} 课有他的视频，${D.lessons.filter((l) => l.tx).length} 课有他自己写的文章。两样都没有的（${esc(D.start.gap)}），看网站的讲义、做练习。</p><p><b>讲义有三层</b>：「讲义」跟着小野老师的顺序和例子讲，短，先看懂；「拓展」是更完整的一份，没看懂或想看细的时候翻；「老师原文」是他网站上的日文原页。</p><p><b>一课的顺序</b>：看视频 → 看讲义（没看懂就点「看细一点的」）→ 翻书上那几页 → 做练习。</p><details><summary>小野老师讲怎么准备考试</summary>${D.start.ono.map(([u, t, m, zh]) => `<a class="vid" href="${YT}${esc(u)}"><b lang="ja">${esc(t)}</b><span class="small muted">${m} 分钟</span></a><p class="small">${esc(zh)}</p>`).join("")}</details></section>
     <section class="card"><h2>这个考试</h2><dl class="facts">${facts.map(([a, b, [c, q]]) => `<dt>${esc(a)}</dt><dd>${esc(b)}${D.texts ? chip(c, [q]) : ""}</dd>`).join("")}</dl><p class="small">常碰到的几个词：</p>${terms(words0)}
     </section><section class="card"><h2>分在哪里</h2>${D.stages.map((x) => [x.name, x.pt, ASK[x.name]]).map(([s, p, w]) => `<div class="hb ${p > 70 ? "hot" : ""}"><span class="ja">${s}</span><span class="b"><i style="width:${(p / 112) * 100}%"></i></span><span class="v num">${p} 分</span><span class="x">${w}</span></div>`).join("")}
     </section><section class="card"><h2>按什么顺序学</h2><p>顺序和《合格革命》一样，六个部，一共 ${D.lessons.length} 课。翻到书的哪一节，网站就学哪几课。</p>${D.stages.map((s, i) => `<div class="stg"><b>${esc(s.bu)}　${esc(s.name)}</b><span class="small muted">${esc(s.vol)}　${s.ids.map((id) => esc(byId(id).zh)).join(" → ")}</span><p class="small">${esc(s.why)}</p></div>`).join("")}
