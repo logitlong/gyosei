@@ -1,22 +1,22 @@
 // 入口：读数据、按 #名字 切页面、顶栏和底栏、记学习时间
-import { $, $$, esc, D, stopSpeak, needText, setText } from "./ui.js?v=0035a8ba30";
-import { S, boot, setOnSync, tick, save, saveLocal, cloud, status, data as J, ONLINE, dueToday } from "./store.js?v=0035a8ba30";
-import { vSet, gate } from "./set.js?v=0035a8ba30";
-import { mac } from "./ai.js?v=0035a8ba30";
-import { vToday, vToc, vMap } from "./home.js?v=0035a8ba30";
-import { vLesson, closeVideo } from "./lesson.js?v=0035a8ba30";
-import { vExam, vRun, vQ, vWrong, vReview, vWrite, vW, stopRun } from "./exam.js?v=0035a8ba30";
-import { vLaw, vTerms, vCmp, vPoints, vFind, vStats, find } from "./refs.js?v=0035a8ba30";
-import { vStart, vCh, vSum } from "./path.js?v=0035a8ba30";
-import { wrongQ } from "./model.js?v=0035a8ba30";
+import { $, $$, esc, D, stopSpeak, needText, setText } from "./ui.js?v=791f8a7448";
+import { S, boot, setOnSync, tick, save, saveLocal, cloud, status, data as J, ONLINE, dueToday } from "./store.js?v=791f8a7448";
+import { vSet, gate } from "./set.js?v=791f8a7448";
+import { mac } from "./ai.js?v=791f8a7448";
+import { vToday, vToc, vMap } from "./home.js?v=791f8a7448";
+import { vLesson, closeVideo } from "./lesson.js?v=791f8a7448";
+import { vExam, vRun, vQ, vWrong, vReview, vWrite, vW, stopRun } from "./exam.js?v=791f8a7448";
+import { vLaw, vTerms, vCmp, vPoints, vFind, vStats, find } from "./refs.js?v=791f8a7448";
+import { vStart, vCh, vSum } from "./path.js?v=791f8a7448";
+import { wrongQ } from "./model.js?v=791f8a7448";
 const route = () => { const h = location.hash.slice(1) || "today"; return h.startsWith("find-") ? h : h.toLowerCase(); };
 let lesson = 0, full = false, bad = "", grant = false; // full＝全部数据到了
 setText(() => J("text"));
 async function load() {
   bad = "";
   try {
-    const [e, k, l, w, y, c] = await Promise.all(["exam", "kijutsu", "lessons", "law", "syllabus", "cases"].map(J));
-    Object.assign(D, { exam: e.exam, items: e.items, tashi: e.tashi, kij: k, blocks: l.blocks, lessons: l.lessons, lec: l.lec, vids: l.vids, texts: l.texts || [], law: w, syl: y, cases: c }); full = true; needText().catch(() => {});
+    const [e, k, l, w, c] = await Promise.all(["exam", "kijutsu", "lessons", "law", "cases"].map(J));
+    Object.assign(D, { exam: e.exam, items: e.items, tashi: e.tashi, kij: k, blocks: l.blocks, lessons: l.lessons, lec: l.lec, vids: l.vids, ytCh: l.ytCh, texts: l.texts || [], law: w, cases: c }); full = true; needText().catch(() => {});
   } catch (e) { bad = ONLINE ? e.message : "可能是网络断了一下。"; grant = !!e.grant; }
 }
 const wait = () => { $("#app").innerHTML = bad ? `<div class="card narrow"><p>内容没读出来。${esc(bad)}</p><div class="row"><button class="btn pri" data-again>再读一次</button>${grant ? `<a class="btn" href="https://github.com/settings/personal-access-tokens">打开 GitHub 的令牌页面</a>` : ""}<a class="btn" href="#set">看设置</a></div></div>` : `<p class="muted">正在读内容…第一次打开要多等几秒。</p>`; const b = $("[data-again]"); if (b) b.onclick = () => { b.disabled = true; if (!D.blocks) return location.reload(); load().then(render); }; };
@@ -33,7 +33,7 @@ const bindFind = (f) => (f.onsubmit = (e) => { e.preventDefault(); const v = $("
 function syncDot() { const c = cloud.status; $("#sync .dot").className = "dot " + (!status.local || c.state === "error" ? "no" : cloud.token() ? "ok" : ""); $("#sync").title = !status.local ? "这个浏览器不让存数据" : c.state === "error" ? `没同步上：${c.error}` : cloud.token() ? "已经和 GitHub 同步" : "还没填令牌，进度只在这台设备"; }
 const foot = () => { const c = cloud.status; $("#foot").innerHTML = `<p>${!status.local ? "这个浏览器不让存数据，关掉页面进度会丢。" : c.state === "error" ? `没同步上：${esc(c.error)} 进度先存在这台设备，下次再合并。` : cloud.token() ? "进度存在这台设备，也同步到你的 GitHub。" : "进度只存在这台设备的浏览器里。填一次令牌，几台设备就能同步。"}　<a href="#start">学习指引</a>　<a href="#set">同步和 AI 设置</a>　<a class="mac" href="http://localhost:4100">学习地图</a></p><p>试题的著作权属于行政書士試験研究センター，这个页面只供自己学习，请不要公开分享。</p>`; };
 // ---------- 页面 ----------
-const PG = [[/^lesson-(\d+)(?:-(\w))?$/, (n, t) => { lesson = +n; vLesson(+n, t); }], [/^toc(?:-(s\d))?$/, vToc], [/^map(?:-([sb]\d+))?$/, vMap], [/^ch-(b\d+)$/, vCh], [/^sum-(b\d+)$/, (b) => vSum(b)], [/^start$/, vStart], [/^review$/, vReview], [/^exam(?:-(\w+))?$/, vExam], [/^run$/, vRun], [/^q-(r\d-\d+)$/, vQ], [/^wrong$/, vWrong], [/^write$/, vWrite], [/^w-(r\d-\d+)$/, vW], [/^law(?:-(\w+))?$/, vLaw], [/^terms(?:-(s\d))?$/, vTerms], [/^cmp(?:-(s\d))?$/, vCmp], [/^points(?:-(s\d))?$/, vPoints], [/^stats(?:-(s\d))?$/, vStats], [/^find-(.+)$/, (v) => { let x = v; try { x = decodeURIComponent(v); } catch {} vFind(x); }]];
+const PG = [[/^lesson-(\d+)(?:-(\w\d*))?$/, (n, t) => { lesson = +n; vLesson(+n, t); }], [/^toc(?:-(s\d))?$/, vToc], [/^map(?:-([sc]\d+))?$/, vMap], [/^ch-(c\d+)$/, vCh], [/^sum-(c\d+)$/, (b) => vSum(b)], [/^start$/, vStart], [/^review$/, vReview], [/^exam(?:-(\w+))?$/, vExam], [/^run$/, vRun], [/^q-(r\d-\d+)$/, vQ], [/^wrong$/, vWrong], [/^write$/, vWrite], [/^w-(r\d-\d+)$/, vW], [/^law(?:-(\w+))?$/, vLaw], [/^terms(?:-(s\d))?$/, vTerms], [/^cmp(?:-(s\d))?$/, vCmp], [/^points(?:-(s\d))?$/, vPoints], [/^stats(?:-(s\d))?$/, vStats], [/^find-(.+)$/, (v) => { let x = v; try { x = decodeURIComponent(v); } catch {} vFind(x); }]];
 let prev = "";
 function render() {
   const h = route(); stopSpeak(); closeVideo(); stopRun(); $("#more").hidden = true; const sh = $("#sheet"); if (sh.open) sh.close(); lesson = 0; const same = prev.split("-")[0] === h.split("-")[0] && /^(toc|map|terms|cmp|points|stats|law)/.test(h); prev = h;

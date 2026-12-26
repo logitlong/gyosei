@@ -1,11 +1,11 @@
 // 过去问：总览、分科、随机练习、模考、错题本；复习；記述
-import { $, $$, esc, D, today, addDays, yr, chip, stopSpeak, citeName } from "./ui.js?v=0035a8ba30";
-import { S, save, answer, grade, dueAll, dueToday, revDone, revCount } from "./store.js?v=0035a8ba30";
-import { recall, judge, cloze, sort, flash, reading, comboText } from "./cards.js?v=0035a8ba30";
-import { write, kijW } from "./write.js?v=0035a8ba30";
-import { blk, byId, stageOf, chNo, go, top, goNext, lesNo, wrongQ, wrongI, exLeft, done, EXAM_DAY } from "./model.js?v=0035a8ba30";
-import { frame } from "./path.js?v=0035a8ba30";
-import { itemOf, readOf } from "./lesson.js?v=0035a8ba30";
+import { $, $$, esc, D, today, addDays, yr, chip, stopSpeak, citeName } from "./ui.js?v=791f8a7448";
+import { S, save, answer, grade, dueAll, dueToday, revDone, revCount } from "./store.js?v=791f8a7448";
+import { recall, judge, cloze, sort, flash, reading, comboText } from "./cards.js?v=791f8a7448";
+import { write, kijW } from "./write.js?v=791f8a7448";
+import { blk, byId, stageOf, chNo, has, go, top, goNext, lesNo, wrongQ, wrongI, exLeft, done, EXAM_DAY } from "./model.js?v=791f8a7448";
+import { frame } from "./path.js?v=791f8a7448";
+import { itemOf, readOf } from "./lesson.js?v=791f8a7448";
 const app = () => $("#app"), hist = (q) => S.q[q.id] || [], pc = (a, b) => (b ? Math.round((a / b) * 100) + "%" : "—");
 const stQ = (s) => D.exam.filter((q) => s.ids.includes(q.b)), stI = (s) => D.items.filter((i) => s.ids.includes(blk(i.lesson).id));
 const shuffle = (a) => { const o = [...a]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
@@ -113,7 +113,7 @@ export function vReview() {
   const key = Q[0], [k, v] = [key[0], key.slice(2)], at = Math.ceil(lesNo(key) || 1), wh = k === "m" ? byId(v.split("-")[0]) : null, dn = revDone(), b0 = wh || blk(at), s = stageOf(b0), [a, b] = v.split("-");
   app().innerHTML = `<div class="narrow ${s.id}"><div class="crumbs"><span>今日复习 › ${wh ? `<a href="#ch-${wh.id}">${esc(wh.zh)}</a>` : `<a href="#lesson-${at}">第 ${at} 课　${esc(D.lessons[at - 1].t)}</a>`}</span><span class="pg">还有 ${Q.length} 条</span></div><div class="bar"><i style="width:${(dn / (dn + Q.length)) * 100}%"></i></div><section class="card" id="card"></section></div>`; const el = $("#card");
   const f = (ok, o = {}) => { if (k !== "m") answer(k === "j" ? v : key, ok); grade(key, ok, o); revCount(); save(); stopSpeak(); vReview(); top(); }, skip = () => { delete S.r[key]; save(); vReview(); };
-  if (k === "m") return wh?.path.g[b - 1] || b === "0" ? frame(el, a, +b, "", f) : skip();
+  if (k === "m") return (wh?.path.g[b - 1] && has(wh.path.g[b - 1])) || (wh && b === "0") ? frame(el, a, +b, "", f) : skip();
   if (k === "p") { const p = D.lessons[a - 1]?.pts[b]; return p ? recall(el, p, { full: false }, f) : skip(); }
   if (k === "j") { const it = itemOf(v); return it ? judge(el, it, {}, f) : skip(); }
   if (k === "c" || k === "t") { try { return cloze(el, key, {}, f); } catch { return skip(); } }

@@ -1,9 +1,10 @@
 // 学习记录：先存在这台设备的浏览器里；填了令牌，再合并到私有仓库 gyosei-study 的 progress 分支（progress.json）。学习地图也读那一份。
 // 两台设备的记录逐条合并：同一条留较新的；次数和用时按设备分开记，不会互相覆盖。
-import { today, addDays } from "./ui.js?v=0035a8ba30";
-import { createCloud, LOCAL } from "./cloud.js?v=0035a8ba30";
+import { today, addDays } from "./ui.js?v=791f8a7448";
+import { L2, P2 } from "./mig.js?v=791f8a7448";
+import { createCloud, LOCAL } from "./cloud.js?v=791f8a7448";
 const KEY = "gyosei-v1", GAP = [1, 3, 7, 16, 35];
-const blank = () => ({ v: 1, les: {}, ans: {}, r: {}, q: {}, w: {}, days: {}, rev: {}, notes: {}, stuck: {}, mock: {} });
+const blank = () => ({ v: 2, les: {}, ans: {}, r: {}, q: {}, w: {}, days: {}, rev: {}, notes: {}, stuck: {}, mock: {} });
 export let S = blank(); export const draft = {};
 const ls = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } } };
 const dev = ls.get("gyosei-dev") || Math.random().toString(36).slice(2, 8); ls.set("gyosei-dev", dev);
@@ -14,17 +15,26 @@ const later = (x, y) => (y.t || 0) > (x.t || 0) || ((y.t || 0) === (x.t || 0) &&
 const newer = (a = {}, b = {}) => { const o = { ...a }; for (const k in b) if (!o[k] || later(o[k], b[k])) o[k] = b[k]; return o; };
 const maxDev = (a = {}, b = {}) => { const o = structuredClone(a); for (const d in b) for (const k in b[d]) (o[d] ||= {})[k] = Math.max(o[d][k] || 0, b[d][k]); return o; };
 const union = (a = {}, b = {}) => { const o = { ...a }; for (const k in b) o[k] = [...new Map([...(b[k] || []), ...(o[k] || [])].map((x) => [x.at, x])).values()].sort((x, y) => x.at - y.at).slice(-5); return o; };
+// 第 2 版：课的顺序改成《合格革命》的目录顺序，课号全变了。旧记录里的课号在这里换成新的；章的框架卡重写了，不带过来
+export function up(s) {
+  if (!s || (s.v || 1) > 1 || typeof s !== "object") return s; const o = { ...s, v: 2, les: {}, notes: {}, stuck: {}, ans: {}, r: {}, w: {} };
+  const key = (k) => { const m = k.match(/^([pcsx]):(\d+)(?:-(\d+))?$/); if (!m) return /^m:/.test(k) ? null : k; const t = L2[m[2]] || []; if (m[1] === "p" && P2[`${m[2]}-${m[3]}`]) return "p:" + P2[`${m[2]}-${m[3]}`]; return t.length === 1 ? `${m[1]}:${t[0]}${m[3] ? "-" + m[3] : ""}` : null; };
+  for (const f of ["les", "notes"]) for (const n in s[f] || {}) { if (/^\d+$/.test(n)) (L2[n] || []).forEach((x) => { o[f][x] = structuredClone(s[f][n]); }); else if (!/:b\d/.test(n)) o[f][n] = s[f][n]; }
+  for (const f of ["ans", "r", "stuck"]) for (const k in s[f] || {}) { const x = key(k); if (x) o[f][x] = s[f][k]; }
+  for (const k in s.w || {}) { const m = k.match(/^L(\d+)$/), t = m && L2[m[1]]; if (!m) o.w[k] = s.w[k]; else if (t) o.w["L" + t.at(-1)] = s.w[k]; } return o;
+}
 export function merge(a, b) {
+  a = up(a); b = up(b);
   const les = {}; for (const n of new Set([...Object.keys(a.les || {}), ...Object.keys(b.les || {})])) {
     const x = a.les?.[n], y = b.les?.[n], w = !x ? y : !y ? x : later(x, y) ? y : x, ms = {};
     for (const s of [x?.ms, y?.ms]) for (const d in s || {}) ms[d] = Math.max(ms[d] || 0, s[d]);
     les[n] = { ...w, ms, done: [x?.done, y?.done].filter(Boolean).sort()[0] || null, seen: [...new Set([...(x?.seen || []), ...(y?.seen || [])])].sort() };
   }
-  return { v: 1, les, ans: newer(a.ans, b.ans), r: newer(a.r, b.r), q: union(a.q, b.q), w: union(a.w, b.w), days: maxDev(a.days, b.days), rev: maxDev(a.rev, b.rev), notes: newer(a.notes, b.notes), stuck: newer(a.stuck, b.stuck), mock: newer(a.mock, b.mock) };
+  return { v: 2, les, ans: newer(a.ans, b.ans), r: newer(a.r, b.r), q: union(a.q, b.q), w: union(a.w, b.w), days: maxDev(a.days, b.days), rev: maxDev(a.rev, b.rev), notes: newer(a.notes, b.notes), stuck: newer(a.stuck, b.stuck), mock: newer(a.mock, b.mock) };
 }
 const local = () => { status.local = ls.set(KEY, JSON.stringify(S)) && ls.set(KEY + "-draft", JSON.stringify(draft)); };
 export function boot() {
-  try { S = merge(blank(), JSON.parse(ls.get(KEY) || "{}")); } catch { S = blank(); }
+  try { S = merge(blank(), JSON.parse(ls.get(KEY) || '{"v":2}')); } catch { S = blank(); }
   try { Object.assign(draft, JSON.parse(ls.get(KEY + "-draft") || "{}")); } catch {}
 }
 export const cloud = createCloud({ app: "gyosei", repo: "logitlong/gyosei-study", tokenKey: "gyosei.token", // 行政書士单独用一个令牌，不和簿記、ITパスポート 共用

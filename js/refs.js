@@ -1,9 +1,9 @@
 // 查东西的页面：条文・判例、用语、对比表、考点、搜索；统计
-import { $, $$, esc, D, G, today, addDays, yr, openArt, src, srcId, isCase, isLec, isDoc, table, needText, nk } from "./ui.js?v=0035a8ba30";
-import { S, dayMin } from "./store.js?v=0035a8ba30";
-import { TRAP } from "./cards.js?v=0035a8ba30";
-import { blk, byId, inB, inS, stageOf, chNo, here, states, tally, go, lesNo } from "./model.js?v=0035a8ba30";
-import { books, calendar } from "./home.js?v=0035a8ba30";
+import { $, $$, esc, D, G, today, addDays, yr, openArt, src, srcId, isCase, isLec, isDoc, table, needText, nk } from "./ui.js?v=791f8a7448";
+import { S, dayMin } from "./store.js?v=791f8a7448";
+import { TRAP } from "./cards.js?v=791f8a7448";
+import { blk, byId, inB, inS, stageOf, chNo, here, states, tally, go, lesNo } from "./model.js?v=791f8a7448";
+import { books, calendar } from "./home.js?v=791f8a7448";
 const app = () => $("#app"); let _cnt; const cnt = () => (_cnt ||= D.items.reduce((c, i) => { new Set(i.cite.map(srcId)).forEach((a) => (c[a] = (c[a] || 0) + 1)); return c; }, {}));
 const artNo = (k) => k.replace("_", "条の").replace(/_/g, "の") + (k.includes("_") ? "" : "条"), liA = (cite, k, t, n) => `<li><button data-art="${esc(cite)}"><span class="k ja">${esc(k)}</span><span class="t ja">${esc(t)}</span>${n ? `<span class="tg ${n > 4 ? "hot" : n > 1 ? "mid" : ""}">${n} 肢</span>` : ""}</button></li>`;
 
@@ -38,8 +38,7 @@ export function vPoints(sid) {
   app().innerHTML = `<h1>考点在哪</h1><p class="small muted">把真题拆成一个个选项，数它们靠哪一条、哪个判例判断对错。出现年数多的排前面。</p>${books(s.id, "points", (x) => `约 ${x.pt} 分`)}<div class="${s.id}">
     ${s.ids.map((id) => { const b = byId(id), R = rowsOf(b); return R.length ? `<details class="card"${id === here().id || id === s.ids[0] ? " open" : ""}><summary><b>第 ${chNo(b)} 章　${esc(b.zh)}</b><span class="sp"></span><span class="small muted">${D.exam.filter((q) => q.b === id).length} 题，${of(b).length} 个选项</span></summary>${mx(R.slice(0, 12))}${R.length > 12 ? `<details><summary>其余 ${R.length - 12} 个</summary>${mx(R.slice(12))}</details>` : ""}</details>` : ""; }).join("")}
     ${tr.length ? `<section class="card"><h2>错误选项是怎么造出来的</h2><p class="small muted">这一科 ${I.length} 个选项里 ${X.length} 个是错的，手法归成下面几种（是我归的类，不是官方分类）。</p>${tr.map(([t, L]) => `<div class="hb"><b class="ja">${t}</b><span class="b"><i style="width:${(L.length / mt) * 100}%"></i></span><span class="v num">${L.length} 个</span><span class="x">${esc(TRAP[t])}</span></div>`).join("")}</section>` : ""}</div>
-    <section class="card"><h2>記述 7 年考了什么</h2><table><thead><tr><th></th><th>问44</th><th>问45</th><th>问46</th></tr></thead><tbody>${[...Y].reverse().map((y) => `<tr><td class="num">R${y}</td>${[44, 45, 46].map((n) => { const k = D.kij.find((x) => x.y === y && x.n === n); return `<td><a href="#w-${k.id.toLowerCase()}">${esc(k.th.replace(/^.*?：/, ""))}</a></td>`; }).join("")}</tr>`).join("")}</tbody></table></section>
-    <details class="card"><summary>和 2027 年版教材的目录对照</summary><p class="small">分数是 R2–R8 平均每年出的分。</p>${D.syl.syl.map((c) => `<details><summary><span class="ja">${esc(c.ch)}</span><span class="sp"></span><span class="small muted">${c.avg} 分</span></summary><table><tbody>${c.t.map((t) => `<tr><td class="ja">${esc(t.ja)}${t.zh ? `<br><span class="small muted">${esc(t.zh)}</span>` : ""}</td><td class="num">${t.q.length} 题</td></tr>`).join("")}</tbody></table></details>`).join("")}<p class="small muted">只参考了出版社公开的目录：${D.syl.books.map((b) => `<a href="${esc(b.u)}">${esc(b.n)}</a>`).join("、")}。没有用书里的正文。官方 PDF 没收录的 12 题没有算进去。</p></details>`;
+    <section class="card"><h2>記述 7 年考了什么</h2><table><thead><tr><th></th><th>问44</th><th>问45</th><th>问46</th></tr></thead><tbody>${[...Y].reverse().map((y) => `<tr><td class="num">R${y}</td>${[44, 45, 46].map((n) => { const k = D.kij.find((x) => x.y === y && x.n === n); return `<td><a href="#w-${k.id.toLowerCase()}">${esc(k.th.replace(/^.*?：/, ""))}</a></td>`; }).join("")}</tr>`).join("")}</tbody></table></section>`;
 }
 // ---------- 搜索 ----------
 export function find(v) {

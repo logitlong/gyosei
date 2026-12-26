@@ -1,11 +1,15 @@
 // 各页共用：课・章・科目的位置和学习状态、复习钥匙、今天该做什么
-import { D, today, daysTo, addDays } from "./ui.js?v=0035a8ba30";
-import { S, lesOf, lesMs, save, dueAll, dueToday, revDone, dayMin, CAP } from "./store.js?v=0035a8ba30";
+import { D, esc, today, daysTo, addDays } from "./ui.js?v=791f8a7448";
+import { S, lesOf, lesMs, save, dueAll, dueToday, revDone, dayMin, CAP } from "./store.js?v=791f8a7448";
 export const EXAM_DAY = "2027-11-14";
 export const go = (h) => { if (location.hash === "#" + h) dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = h; };
 export const top = () => scrollTo(0, 0);
 export const blk = (n) => D.blocks.find((b) => n >= b.from && n <= b.to), byId = (id) => D.blocks.find((b) => b.id === id), inB = (b) => D.lessons.slice(b.from - 1, b.to);
-export const stageOf = (b) => D.stages.find((s) => s.ids.includes(b.id)), inS = (s) => s.ids.flatMap((id) => inB(byId(id))), chNo = (b) => D.blocks.indexOf(b) + 1;
+export const stageOf = (b) => D.stages.find((s) => s.ids.includes(b.id)), inS = (s) => s.ids.flatMap((id) => inB(byId(id))), chNo = (b) => +b.ch.match(/\d+/)[0];
+// 和《合格革命》对照：分冊・部・章・節・页。g.k 第几節（own＝网站自己加的），g.ko [小标题, 页, [[课, [要点…]]…]]，from>to＝这一節没有单独的课
+export const secNo = (g) => (g.k ? `第${g.k}節　` : ""), has = (g) => g.from <= g.to, bookAt = (b) => { const s = stageOf(b); return `${s.vol}　${s.bu} ${s.name}　${b.ch} ${b.name}　p.${b.p} 起`; };
+let koL; export const bookOf = (n) => { if (!koL) { koL = new Map(); for (const b of D.blocks) b.path.g.forEach((g, i) => (g.ko || []).forEach(([t, p, R]) => R.forEach(([l, pt]) => { if (!koL.has(l)) koL.set(l, []); koL.get(l).push({ b, g, i, t, p, pt }); }))); } return koL.get(n) || []; };
+export const koHtml = (g, open) => (g.ko?.length ? `<details class="ko"${open ? " open" : ""}><summary>书上这一节的 ${g.ko.length} 个小标题，各在哪一课</summary><ul>${g.ko.map(([t, p, R]) => `<li><span class="ja">${esc(t)}</span><small class="num">p.${p}</small><span>${R.map(([l, pt]) => `<a href="#lesson-${l}${pt ? "-p" + pt[0] : ""}" title="${esc(D.lessons[l - 1].t)}">第 ${l} 课${pt && pt.length < (D.lessons[l - 1].pts?.length || 99) ? ` 要点 ${pt.map((x) => x + 1).join("・")}` : ""}</a>`).join("")}</span></li>`).join("")}</ul></details>` : "");
 export const secOf = (n) => { const b = blk(n), i = b.path.g.findIndex((g) => n >= g.from && n <= g.to); return { b, i, g: b.path.g[i] }; };
 export const done = (n) => !!S.les[n]?.done, cur = () => D.lessons.find((l) => !done(l.n)), here = () => blk(cur()?.n || 1);
 export const seen = (k) => !!S.les[k]?.done, mark = (k) => { const x = lesOf(k); x.done ||= today(); x.t = Date.now(); save(); };
