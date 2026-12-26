@@ -6,6 +6,7 @@ export const addDays = (day, n) => { const [y, m, d] = day.split("-").map(Number
 export const daysTo = (a, b) => { const p = (s) => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); }; return Math.round((p(b) - p(a)) / 864e5); };
 export const nk = (s) => String(s || "").normalize("NFKC").replace(/\s+/g, "");
 export const D = {}; // 数据：exam, items, tashi, kij, blocks, lessons, law, cases
+export const ymd = (d) => (d || "").replace(/-/g, "/"); // 视频的上传日期；只知道月份的原样写
 export const yr = (y) => `R${y}（${2018 + y}）`;
 
 // ---- 朗读：用浏览器自带的日语语音 ----

@@ -1,7 +1,7 @@
 // 首页・目录・导图
-import { $, $$, esc, D, today, addDays, daysTo } from "./ui.js?v=89e5f0aa2e";
-import { S, dayMin, dueAll, dueToday, lesMs } from "./store.js?v=89e5f0aa2e";
-import { EXAM_DAY, blk, byId, inB, inS, stageOf, chNo, secNo, has, koHtml, bookAt, secOf, cur, here, done, seen, states, STN, tally, yearsOf, srcOf, streak, wrongQ, wrongI, plan, pace, go } from "./model.js?v=89e5f0aa2e";
+import { $, $$, esc, D, today, addDays, daysTo } from "./ui.js?v=d97f2546f5";
+import { S, dayMin, dueAll, dueToday, lesMs } from "./store.js?v=d97f2546f5";
+import { EXAM_DAY, blk, byId, inB, inS, stageOf, chNo, secNo, has, koHtml, bookAt, secOf, cur, here, done, seen, states, STN, tally, yearsOf, srcOf, streak, wrongQ, wrongI, plan, pace, go } from "./model.js?v=d97f2546f5";
 const app = () => $("#app");
 export const books = (on, h, sub) => `<nav class="bts" aria-label="科目">${D.stages.map((s) => `<a class="bt ${s.id}${s.id === on ? " on" : ""}" href="#${h}-${s.id}"><b class="ja">${esc(s.name)}</b><small>${sub(s).split("　").map((x) => `<span>${x}</span>`).join("")}</small></a>`).join("")}</nav>`;
 export const legend = `<p class="lg">${["top", "ok", "now", ""].map((x) => `<span><i class="st ${x}"></i>${STN[x]}</span>`).join("")}</p>`;

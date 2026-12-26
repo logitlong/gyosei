@@ -1,10 +1,10 @@
 // 学习指引（start）、每一章讲什么（ch-章）、章末收拢（sum-章）。框架卡 m:章-0（故事线）、m:章-1…（各节）进复习
-import { $, $$, esc, D, chip } from "./ui.js?v=89e5f0aa2e";
-import { S, save, lesOf, grade } from "./store.js?v=89e5f0aa2e";
-import { blk, inB, done, cur, go, top, stageOf, byId, seen, mark, whole, chNo, secNo, has, koHtml, bookAt, states } from "./model.js?v=89e5f0aa2e";
+import { $, $$, esc, D, chip, ymd } from "./ui.js?v=d97f2546f5";
+import { S, save, lesOf, grade } from "./store.js?v=d97f2546f5";
+import { blk, inB, done, cur, go, top, stageOf, byId, seen, mark, whole, chNo, secNo, has, koHtml, bookAt, states } from "./model.js?v=d97f2546f5";
 const app = () => $("#app"), pos = (b) => { const s = stageOf(b); return `<div class="crumbs"><span><a href="#toc-${s.id}">${esc(s.name)}</a> › 第 ${chNo(b)} 章</span></div>`; };
 const ASK = { 憲法: "问3–7、41（多肢）", 行政法: "问8–26、42・43（多肢）、44（記述）", 民法: "问27–35、45・46（記述）", 商法: "问36–40", 基礎法学: "问1–2", 基礎知識: "问47–60。这里不到 24 分，直接不合格" };
-const YT = "https://www.youtube.com/watch?v=", ytLi = (v) => `<li><a href="${YT}${esc(v.id)}"><span class="ja" lang="ja">${esc(v.t)}</span><small>${v.m} 分钟${v.y ? `　大约 ${v.y} 年前的` : ""}</small></a></li>`;
+const YT = "https://www.youtube.com/watch?v=", ytLi = (v) => `<li><a href="${YT}${esc(v.id)}"><span class="ja" lang="ja">${esc(v.t)}</span><small>${v.m} 分钟　${ymd(v.d)} 上传</small></a></li>`;
 const secList = (b) => { const st = states(); return b.path.g.map((g) => `<p class="sub"><b>${secNo(g)}${esc(g.t)}</b>${g.p ? `<span class="pg num">p.${g.p}</span>` : `<span class="tg">网站加的</span>`}<span class="muted">${esc(g.s)}</span></p>${has(g) ? `<div class="pis">${D.lessons.slice(g.from - 1, g.to).map((l) => `<a class="pi${l === cur() ? " cur" : ""}" href="#lesson-${l.n}"><i class="st ${st(l.n)}"></i><span class="n num">${l.n}</span><span class="t">${esc(l.t)}</span></a>`).join("")}</div>` : ""}${koHtml(g, true)}`).join(""); };
 const cards = (b) => [0, ...b.path.g.map((g, i) => (has(g) ? i + 1 : 0)).filter(Boolean)]; // 有课的节才出框架卡
 

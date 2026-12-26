@@ -1,11 +1,11 @@
 // 学习页：左边小野老师的视频，右边讲义・条文判例・自问・○×・填空・記述・导图・笔记・AI
-import { $, $$, esc, D, today, addDays, yr, chip, table, quoteHtml, hear, src, srcId, citeName, srcText, needText, stopSpeak, hit } from "./ui.js?v=89e5f0aa2e";
-import { S, save, lesOf, answer, grade, data } from "./store.js?v=89e5f0aa2e";
-import { pointHtml, recall, judge, cloze, sort, reading, TRAP } from "./cards.js?v=89e5f0aa2e";
-import { write, kijW, lesW } from "./write.js?v=89e5f0aa2e";
-import { ai, askBox } from "./ai.js?v=89e5f0aa2e";
-import { blk, secOf, stageOf, chNo, secNo, bookOf, states, STN, seen, whole, yearsOf, srcOf, done, go, top, mainOf, mk, ptOf } from "./model.js?v=89e5f0aa2e";
-import { tree, lesNode } from "./home.js?v=89e5f0aa2e";
+import { $, $$, esc, D, ymd, today, addDays, yr, chip, table, quoteHtml, hear, src, srcId, citeName, srcText, needText, stopSpeak, hit } from "./ui.js?v=d97f2546f5";
+import { S, save, lesOf, answer, grade, data } from "./store.js?v=d97f2546f5";
+import { pointHtml, recall, judge, cloze, sort, reading, TRAP } from "./cards.js?v=d97f2546f5";
+import { write, kijW, lesW } from "./write.js?v=d97f2546f5";
+import { ai, askBox } from "./ai.js?v=d97f2546f5";
+import { blk, secOf, stageOf, chNo, secNo, bookOf, states, STN, seen, whole, yearsOf, srcOf, done, go, top, mainOf, mk, ptOf } from "./model.js?v=d97f2546f5";
+import { tree, lesNode } from "./home.js?v=d97f2546f5";
 const app = () => $("#app"), pref = (k, v) => { try { if (v === undefined) return localStorage.getItem("gyosei." + k); localStorage.setItem("gyosei." + k, v); } catch { return null; } };
 export const itemOf = (id) => D.items.find((x) => x.id === id), readOf = (id) => D.lessons.flatMap((l) => l.read || []).find((r) => r.id === id);
 
@@ -23,11 +23,11 @@ async function play(c) {
   catch { P = null; if (box.isConnected) box.innerHTML = `<p style="padding:20px;text-align:center">视频没读出来。<br><a style="color:#fff;text-decoration:underline" href="https://www.youtube.com/watch?v=${V.id}">去 YouTube 看</a></p>`; }
 }
 const show = (c) => { V = c; $$(".vp .pill").forEach((b) => b.classList.toggle("on", +b.dataset.v === c.i)); $("#vname").textContent = c.t; };
-const isQ = (v) => v.t.startsWith("令和 8 年真题"), pills = (l) => `<div class="cuts yt">${l.map((c) => `<button class="pill" data-v="${c.i}"><span lang="ja">${esc(c.t.replace("令和 8 年真题 ", ""))}</span><small>${c.m} 分钟${c.y ? `　约 ${c.y} 年前` : ""}</small></button>`).join("")}</div>`;
+const isQ = (v) => v.t.startsWith("令和 8 年真题"), pills = (l) => `<div class="cuts yt">${l.map((c) => `<button class="pill" data-v="${c.i}"><span lang="ja">${esc(c.t.replace("令和 8 年真题 ", ""))}</span><small>${c.m} 分钟　${ymd(c.d)}</small></button>`).join("")}</div>`;
 const videoHtml = (yt) => { const a = yt.filter((v) => !isQ(v)), q = yt.filter(isQ); return `<section class="card vp"><div class="pl" style="background-image:linear-gradient(#0006,#0006),url(https://i.ytimg.com/vi/${yt[0].id}/hqdefault.jpg)"><button class="btn pri" data-play>▶ 播放</button></div>
   <div class="vc"><b id="vname" lang="ja"></b><span class="sp"></span><button data-by="-10">−10 秒</button><button data-by="10">+10 秒</button><button data-rate>${pref("rate") || 1}×</button></div>
   ${a.length ? `<p class="vl">小野老师讲这一课${a.length > 1 ? `，${a.length} 个，从上往下看` : ""}</p>${pills(a)}` : ""}${q.length ? `<p class="vl">做完练习再看：令和 8 年真题解说</p>${pills(q)}` : ""}
-  ${yt.some((c) => c.y) ? `<p class="small muted">标着“约几年前”的，法条后来改过的地方以讲义为准。</p>` : ""}</section>`; };
+  <p class="small muted">日期是上传的那天。早年的视频，法条后来可能改过，和讲义不一样时以讲义为准。</p></section>`; };
 function bindVideo(yt) {
   $("[data-play]").onclick = () => play(V); $$(".vp .pill").forEach((b) => (b.onclick = () => play(yt[+b.dataset.v])));
   $$("[data-by]").forEach((b) => (b.onclick = () => P?.seekTo?.(Math.max(0, P.getCurrentTime() + +b.dataset.by), true)));
